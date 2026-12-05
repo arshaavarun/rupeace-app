@@ -1,0 +1,12 @@
+{
+  "code": 16,
+  "name": "2.3.0",
+  "url": "RuPeace.apk",
+  "size": 8840114,
+  "sha256": "0b53cb48fbe40417a67363c0a26e725ce27dd0c10bec99940fc585dfa4e419a2",
+  "notes": [
+    "A bank text for a recurring payment confirms that row (with a small \u21bb), instead of adding it twice",
+    "A text for something you already added asks: Duplicate or Add anyway",
+    "Recurring rows not due yet wait at the bottom of Activity, under Later this month"
+  ]
+}
