@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get RuPeace</title>
+<meta name="description" content="Track your family's money together: what's left this month, bills, loans and savings. Free for Android. Your data stays in your own Google Drive.">
+<meta property="og:title" content="RuPeace · family money, made peaceful">
+<meta property="og:description" content="Free for Android. Your data stays in your own Google Drive.">
+<meta property="og:image" content="https://arshaavarun.github.io/rupeace-app/icon.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f9488">
+<style>
+:root { --page: #f4f6f7; --ink: #14181b; --muted: #5b6b6f; --card: #fff; --line: #e3e8ea; --accent: #0f9488; }
+@media (prefers-color-scheme: dark) { :root { --page: #0e1012; --ink: #eef2f2; --muted: #9aa6a8; --card: #16191c; --line: #262b30; --accent: #14b8a6; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.hero { background: radial-gradient(120% 90% at 18% 0%, #2dd4bf 0%, #0f9488 46%, #0b5f58 100%); color: #fff; text-align: center; padding: calc(36px + env(safe-area-inset-top)) 20px 44px; }
+.logo { width: 72px; height: 72px; border-radius: 22px; margin: 0 auto 14px; display: grid; place-items: center; background: rgba(255,255,255,.18); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); font: 800 36px/1 system-ui, sans-serif; }
+h1 { font-size: 23px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -.01em; }
+.hero p { margin: 0; opacity: .9; font-size: 15px; }
+main { max-width: 520px; margin: -22px auto 0; padding: 0 14px 40px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 8px 18px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+.step { display: flex; gap: 14px; padding: 16px 0; }
+.step + .step { border-top: 1px solid var(--line); }
+.n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 14px; display: grid; place-items: center; margin-top: 1px; }
+.step b { display: block; font-size: 16.5px; }
+.step small { display: block; color: var(--muted); font-size: 14px; line-height: 1.45; margin-top: 2px; }
+.dl { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; height: 48px; padding: 0 20px; border-radius: 14px; background: var(--accent); color: #fff; font-weight: 700; font-size: 15.5px; text-decoration: none; }
+.dl svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; }
+.foot a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="logo">₹</div>
+  <h1 id="h">RuPeace</h1>
+  <p id="hs">Family money, made peaceful</p>
+</header>
+<main>
+  <div class="card">
+    <div class="step"><span class="n">1</span><div><b>Download RuPeace</b>
+      <a class="dl" href="apk/RuPeace-new.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the app</a></div></div>
+    <div class="step"><span class="n">2</span><div><b>Install it</b><small>If Android asks, allow installs from your browser. It’s an Android app (Android 9 or newer).</small></div></div>
+    <div class="step"><span class="n">3</span><div><b>Open it and Continue with Google</b><small id="s3">Then Start fresh to set up your family. Your data stays in your own Google Drive.</small></div></div>
+  </div>
+  <p class="foot">Free · No ads · <a href="privacy.html">Privacy</a></p>
+</main>
+<script>
+/* join#<family name>: the same page, for someone invited to a family (the name is only in the link's # part, never sent anywhere) */
+(function () {
+  if (!/\/join(\.html)?$/.test(location.pathname)) return;
+  var fam = '';
+  try { fam = decodeURIComponent(location.hash.slice(1)).trim().slice(0, 60); } catch (e) { fam = ''; }
+  document.title = 'Join ' + (fam || 'your family') + ' on RuPeace';
+  document.getElementById('h').textContent = 'You’re invited to ' + (fam || 'a family');
+  document.getElementById('hs').textContent = 'on RuPeace';
+  document.getElementById('s3').textContent = 'Use the Google account the invite was sent to. You’ll be added to the family by yourself.';
+})();
+</script>
+</body>
+</html>

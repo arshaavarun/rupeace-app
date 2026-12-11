@@ -1,0 +1,230 @@
+{
+  "_about": "Reading rules for Bank messages (app 2.1). Published with the screens, so a change here reaches every phone in minutes without a new app. banks: the core of bank sender names (AX-HDFCBK-S -> HDFCBK); skip: extra words that mean 'not a payment'; merchants: [words, the category icon it means (core/core.js ICONS), type]. The icon is matched to the family's own category with that icon.",
+  "version": 7,
+  "banks": [
+    "HDFCBK",
+    "HDFCBN",
+    "SBIINB",
+    "SBIUPI",
+    "SBMSMS",
+    "CBSSBI",
+    "ATMSBI",
+    "SBICRD",
+    "ICICIB",
+    "ICICIT",
+    "AXISBK",
+    "AXISBN",
+    "KOTAKB",
+    "KOTAKM",
+    "PNBSMS",
+    "BOIIND",
+    "BOBTXN",
+    "BOBSMS",
+    "CANBNK",
+    "UNIONB",
+    "IDFCFB",
+    "INDUSB",
+    "YESBNK",
+    "AUBANK",
+    "FEDBNK",
+    "IOBCHN",
+    "IDBIBK",
+    "CENTBK",
+    "UCOBNK",
+    "SCBANK",
+    "CITIBK",
+    "HSBCIN",
+    "AMEXIN",
+    "RBLBNK",
+    "DBSBNK",
+    "PAYTMB",
+    "AIRBNK",
+    "JUPITR",
+    "FIMONY",
+    "ONECRD",
+    "SLCEIT",
+    "KVBANK",
+    "TMBANK",
+    "CUBANK",
+    "SIBSMS",
+    "KARBNK",
+    "IPBMSG",
+    "EQUTAS",
+    "UJJIVN"
+  ],
+  "skip": "(txn|transaction|upi|imps|neft|rtgs|transfer|payment)\\.? limit|limit (has been |is |will be )?(increased|upgraded|changed|set|enhanced|reduced)|limit can be|will be upgraded|welcome to (the )?[a-z ]{0,25}(app|banking)|will be deducted|to be debited|pre-?debit|maintain (sufficient |required )?bal(ance)?|mandate (is |has been )?(successfully )?(created|registered|set ?up|activated)|(created|registered|set up) (a |an |the )?(upi[- ]?|e-?|auto ?pay )?mandate|standing instruction (is |has been )?(set|registered|created)|mandate.{0,60}(revoked|cancel+ed|paused|deleted)|(revoked|cancel+ed|paused|deleted).{0,30}mandate|presented for clear(ance|ing)|sent for clear(ance|ing)|\\bunder clearing\\b|positive pay|refund (of (rs|inr|₹)\\.? ?[0-9,.]+ )?(is |has been )?initiated|initiated (a |the |your )?refund",
+  "merchants": [
+    [
+      "\\b(sms|alert|atm|min(imum)?\\.? ?bal(ance)?|non[- ]?maint\\w*|annual|amc|service|processing|penal\\w*|late payment|bounce|ecs|nach|che?q(ue)?|debit card|card)\\b.{0,25}\\b(charges?|fees?)\\b|\\bpenalty\\b",
+      "percent",
+      "expense",
+      "bank charge"
+    ],
+    [
+      "\\bppf\\b|\\bssy\\b|sukanya|\\bnps\\b|\\bepf\\b",
+      "bank",
+      "savings",
+      "ppf|sukanya|nps|epf"
+    ],
+    [
+      "\\bgst\\b|income tax|\\btds\\b|advance tax|challan|\\bcpin\\b|tax payment",
+      "receipt",
+      "expense"
+    ],
+    [
+      "anthropic|openai|chatgpt|claude\\.ai|perplexity|midjourney|gemini|copilot|cursor",
+      "sparkle",
+      "expense"
+    ],
+    [
+      "zomato|swiggy|eatsure|domino|pizza|kfc|mcdonald|burger|restaurant|cafe|biryani|haldiram",
+      "food",
+      "expense"
+    ],
+    [
+      "starbucks|chaayos|third wave|blue tokai|\\bccd\\b|cafe coffee",
+      "cup",
+      "expense"
+    ],
+    [
+      "bigbasket|blinkit|zepto|instamart|dmart|more retail|reliance fresh|jiomart|grofers|spencer|nature.?s basket|kirana|supermarket",
+      "basket",
+      "expense"
+    ],
+    [
+      "milk|dairy|aavin|nandini|amul|country delight|milkbasket",
+      "milk",
+      "expense"
+    ],
+    [
+      "bakery|bakers|iyengar",
+      "bread",
+      "expense"
+    ],
+    [
+      "amazon|flipkart|myntra|ajio|meesho|nykaa|tata ?cliq|snapdeal|decathlon|ikea",
+      "bag",
+      "expense"
+    ],
+    [
+      "uber|\\bola\\b|rapido|namma yatri|blusmart|meru|auto rickshaw",
+      "car",
+      "expense"
+    ],
+    [
+      "petrol|fuel|hpcl|iocl|indian oil|bpcl|bharat petroleum|shell|nayara|hp pay",
+      "fuel",
+      "expense"
+    ],
+    [
+      "irctc|makemytrip|goibibo|cleartrip|yatra|indigo|air india|vistara|akasa|spicejet|redbus|abhibus|\\boyo\\b|booking\\.com|agoda|airbnb",
+      "plane",
+      "expense"
+    ],
+    [
+      "netflix|spotify|hotstar|jiocinema|prime video|youtube|apple\\.com|google play|sonyliv|zee5",
+      "film",
+      "expense"
+    ],
+    [
+      "bookmyshow|pvr|inox|cinepolis|district",
+      "ticket",
+      "expense"
+    ],
+    [
+      "airtel|\\bjio\\b|vodafone|vi prepaid|bsnl|recharge",
+      "phone",
+      "expense"
+    ],
+    [
+      "act fibernet|hathway|excitel|broadband|fiber|fibre|wifi",
+      "wifi",
+      "expense"
+    ],
+    [
+      "electricity|bescom|tneb|tangedco|msedcl|mseb|bses|tata power|adani electricity|kseb|cesc|torrent power|apspdcl|tsspdcl",
+      "bulb",
+      "expense"
+    ],
+    [
+      "indane|bharat ?gas|hp gas|\\blpg\\b|gas cylinder|mahanagar gas|\\bigl\\b",
+      "flame",
+      "expense"
+    ],
+    [
+      "water board|bwssb|cmwssb|water bill|jal board",
+      "drop",
+      "expense"
+    ],
+    [
+      "apollo|pharmeasy|1mg|netmeds|medplus|hospital|clinic|diagnostic|\\blab\\b|pharmacy|chemist",
+      "medical",
+      "expense"
+    ],
+    [
+      "\\blic\\b|insurance|policybazaar|acko|hdfc ergo|icici lombard|star health|max life|tata aia",
+      "shield",
+      "expense"
+    ],
+    [
+      "school|tuition|college|university|byju|unacademy|vedantu|coursera|udemy",
+      "book",
+      "expense"
+    ],
+    [
+      "urban ?company|salon|parlour|naturals|lakme|barber",
+      "scissors",
+      "expense"
+    ],
+    [
+      "cult\\.?fit|gym|fitness|yoga",
+      "dumbbell",
+      "expense"
+    ],
+    [
+      "temple|donation|charity|giveindia|ketto|milaap",
+      "heart",
+      "expense"
+    ],
+    [
+      "fastag|toll|parking",
+      "parking",
+      "expense"
+    ],
+    [
+      "\\brent\\b|nobroker|housing\\.com",
+      "home",
+      "expense"
+    ],
+    [
+      "maintenance|society|mygate|nobrokerhood|apartment",
+      "building",
+      "expense"
+    ],
+    [
+      "groww|zerodha|upstox|kuvera|coin by|paytm money|mutual fund|bse star|\\bnse\\b|\\bsip\\b|\\bcams\\b|kfintech",
+      "trend",
+      "savings"
+    ],
+    [
+      "salary|sal cr|payroll|\\bsal\\b",
+      "briefcase",
+      "income"
+    ],
+    [
+      "interest|int\\.? cr|int pd",
+      "money",
+      "income"
+    ],
+    [
+      "dividend|div cr",
+      "trend",
+      "income"
+    ],
+    [
+      "refund|reversal|reversed|cashback|cash back",
+      "back",
+      "income"
+    ]
+  ]
+}
