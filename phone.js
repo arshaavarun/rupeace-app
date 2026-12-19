@@ -1,0 +1,309 @@
+/*! Copyright (c) 2026 RuPeace. All rights reserved. This code is not open source: copying, changing, redistributing or reusing it, in whole or in part, is not allowed without written permission. */
+/* The app's shared screen parts: the period shown on Home and Activity, the top bar, the + menus and the Ahead
+   chooser, the add-type chooser, how often things are used, and one entry as a row. The screens themselves are in
+   phone-home.js, phone-activity.js, phone-ahead.js and phone-add.js; they take these parts from App.ph. */
+(function () {
+'use strict';
+const App = window.App;
+const esc = App.esc;
+const SVG = p => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+const I = {
+  left: SVG('<path d="m15 6-6 6 6 6"/>'), right: SVG('<path d="m9 6 6 6-6 6"/>'), plus: SVG('<path d="M12 5v14M5 12h14"/>'),
+  clock: SVG('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), down: SVG('<path d="m6 9 6 6 6-6"/>'),
+};
+const FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const TYPES = [['expense', 'Expense'], ['income', 'Income'], ['savings', 'Savings'], ['loan', 'Loan payment'], ['transfer', 'Transfer']];
+const PARTS = [['emi', 'EMI'], ['pre_emi', 'Pre-EMI'], ['prepay', 'Prepayment'], ['charges', 'Charges']];
+const typeLabel = t => (TYPES.find(x => x[0] === t) || [t, App.label(t)])[1];
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } } };
+
+/* ---------- the period shown on Home and Activity: one month, or a run of months (remembered for this session) ---------- */
+const mIx = ym => Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7)) - 1;
+const thisYm = () => App.today().slice(0, 7);
+const period = () => {
+  const r = App.range('phone'), f = (r.from || App.today()).slice(0, 7), t = (r.to || r.from || App.today()).slice(0, 7);
+  return { from: f, to: t < f ? f : t };
+};
+const monthsIn = p => mIx(p.to) - mIx(p.from) + 1;
+const isSingle = p => p.from === p.to;
+const setPeriod = (f, t) => { if (t < f) { const x = f; f = t; t = x; } App.saveRange('phone', { from: f + '-01', to: App.monthEnd((t || f) + '-01') }); App.refresh(); };
+const monthRange = () => { const p = period(); return { from: p.from + '-01', to: App.monthEnd(p.to + '-01') }; };
+const setMonth = ym => setPeriod(ym, ym);
+const shiftPeriod = dir => { const p = period(), n = monthsIn(p); setPeriod(App.addMonths(p.from, dir * n), App.addMonths(p.to, dir * n)); };
+const shortM = ym => App.MN[Number(ym.slice(5, 7)) - 1];
+const rangeName = p => {
+  const y0 = p.from.slice(0, 4), y1 = p.to.slice(0, 4), ty = App.today().slice(0, 4);
+  if (p.from.slice(5) === '01' && p.to.slice(5) === '12' && y0 === y1) return y0;
+  if (y0 === y1) return shortM(p.from) + ' – ' + shortM(p.to) + (y0 !== ty ? ' ' + y0 : '');
+  return shortM(p.from) + ' ’' + y0.slice(2) + ' – ' + shortM(p.to) + ' ’' + y1.slice(2);
+};
+/* a month 'YYYY-MM' or a period {from, to} */
+const monthName = x => {
+  if (x && typeof x === 'object') return isSingle(x) ? monthName(x.from) : rangeName(x);
+  const [y, m] = x.split('-').map(Number); return FULL[m - 1] + (String(y) !== App.today().slice(0, 4) ? ' ' + y : '');
+};
+const curPeriod = () => { const p = period(); return isSingle(p) ? p.from : p; };
+const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>';
+const TODAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/><circle cx="12" cy="15" r="1.6"/></svg>';
+const monthBar = () => {
+  const p = period(), single = isSingle(p), now = thisYm(), y = p.from.slice(0, 4);
+  const label = single ? '<span class="mf">' + FULL[Number(p.from.slice(5, 7)) - 1] + '</span><span class="ms">' + App.MN[Number(p.from.slice(5, 7)) - 1].slice(0, 3) + '</span>' + (y !== App.today().slice(0, 4) ? '<small>' + y + '</small>' : '') : esc(rangeName(p));
+  const atNow = single && p.from === now;
+  return '<div class="ph-month"><button type="button" class="ph-ib" data-mshift="-1" aria-label="Earlier">' + I.left + '</button>' +
+    '<button type="button" class="mb" data-mpick aria-haspopup="dialog" aria-label="' + esc((single ? monthName(p.from) : rangeName(p)) + ': pick a month or a period') + '">' + label + CHEV + '</button>' +
+    '<button type="button" class="ph-ib" data-mshift="1" aria-label="Later">' + I.right + '</button>' +
+    (atNow ? '' : '<button type="button" class="ph-today" data-mnow aria-label="Back to this month" title="Back to this month">' + TODAY + '</button>') + '</div>';
+};
+const nowRow = () => '';
+
+/* the picker: quick periods, or tap a month (one month, or a first and last month for a range) */
+const openPicker = () => {
+  const p = period(), now = thisYm(), add = (ym, k) => App.addMonths(ym, k);
+  const presets = [['This month', now, now], ['Last month', add(now, -1), add(now, -1)], ['Last 3 months', add(now, -2), now],
+    ['Last 6 months', add(now, -5), now], ['This year', now.slice(0, 4) + '-01', now], ['Last 12 months', add(now, -11), now]];
+  let year = Number(p.to.slice(0, 4)), mode = isSingle(p) ? 'one' : 'range', start = null;
+  const d = App.bsheet({ title: 'Show', cls: 'menu mpk', focus: false, body:
+    '<div class="mpk-quick">' + presets.map((x, k) => '<button type="button" class="pchip" data-pp="' + k + '" aria-pressed="' + (p.from === x[1] && p.to === x[2]) + '">' + x[0] + '</button>').join('') + '</div>' +
+    '<div class="tseg" role="radiogroup" aria-label="Pick"><button type="button" role="radio" data-pm-mode="one">One month</button><button type="button" role="radio" data-pm-mode="range">From – to</button></div>' +
+    '<div class="mpk-year"><button type="button" class="ph-ib" data-py="-1" aria-label="Previous year">' + I.left + '</button><b data-yl></b><button type="button" class="ph-ib" data-py="1" aria-label="Next year">' + I.right + '</button></div>' +
+    '<div class="mpk-grid" data-grid></div><p class="mpk-hint" data-hint></p>' });
+  const draw = () => {
+    d.querySelectorAll('[data-pm-mode]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.pmMode === mode)));
+    d.querySelector('[data-yl]').textContent = year;
+    const sel = ym => (start ? ym === start : mIx(ym) >= mIx(p.from) && mIx(ym) <= mIx(p.to));
+    d.querySelector('[data-grid]').innerHTML = App.MN.map((m, k) => {
+      const ym = year + '-' + String(k + 1).padStart(2, '0');
+      return '<button type="button" data-ym="' + ym + '" class="' + [sel(ym) ? 'sel' : '', ym === now ? 'now' : '', ym > now ? 'future' : '', !start && sel(ym) && ym === p.from ? 'first' : '', !start && sel(ym) && ym === p.to ? 'last' : ''].join(' ') + '">' + m + '</button>';
+    }).join('');
+    d.querySelector('[data-hint]').textContent = mode === 'one' ? '' : start ? 'Select the end month.' : 'Select the start month.';
+  };
+  d.addEventListener('click', e => {
+    const q = e.target.closest('[data-pp]'); if (q) { const x = presets[Number(q.dataset.pp)]; d.close2(); return setPeriod(x[1], x[2]); }
+    const md = e.target.closest('[data-pm-mode]'); if (md) { mode = md.dataset.pmMode; start = null; return draw(); }
+    const yy = e.target.closest('[data-py]'); if (yy) { year += Number(yy.dataset.py); return draw(); }
+    const b = e.target.closest('[data-ym]'); if (!b) return;
+    const ym = b.dataset.ym;
+    if (mode === 'one') { d.close2(); return setPeriod(ym, ym); }
+    if (!start) { start = ym; return draw(); }
+    d.close2(); setPeriod(start, ym);
+  });
+  draw();
+};
+
+/* offline mode (google/client/sync-ui.js): hosts it fills; '' when there is no App.sync (laptop), so nothing changes there */
+const SY = () => (App.syncUI && App.sync ? App.syncUI : null);
+const topBar = left => '<div class="ph-top">' + left + App.avatar() + (SY() ? SY().chipHost() : '') + '</div>';
+const noSetup = () => !App.people().length || !App.accounts().length;
+/* the + on Loans, Savings and Cash flow: a short menu of what can be added there */
+const addMenu = (title, items) => {
+  const d = App.bsheet({ title, cls: 'menu', focus: false, dock: true,
+    body: items.map((x, k) => '<button type="button" class="mn-row mn-btn" data-mi="' + k + '"><span class="mn-ic">' + x.icon + '</span><span class="mn-t"><b>' + esc(x.label) + '</b><small>' + esc(x.sub) + '</small></span><span class="mn-go">›</span></button>').join('') });
+  d.addEventListener('click', e => { const b = e.target.closest('[data-mi]'); if (b) { d.close2(); items[Number(b.dataset.mi)].run(); } });
+  return d;
+};
+const ADD = () => App.phAdd || {};
+const needSetup = () => { if (!(App.setupActive ? App.setupActive() : noSetup())) return false; location.hash = '#/welcome'; return true; };
+/* Loans / Savings: their own things; opened on one loan or place, for that one (no “new”) */
+const isFamilyLoan = id => !!id && ((App.opt && App.opt.loans) || []).some(l => String(l.id) === String(id) && l.kind === 'family');
+const loanMenu = id => {
+  const pay = () => { if (!needSetup()) App.quickAdd({ preset: id ? { type: 'loan', loan_id: id } : { type: 'loan' } }); };
+  if (isFamilyLoan(id)) return pay();                                   // money borrowed from family or friends: just Pay back
+  return addMenu(id ? 'This loan' : 'Loans', [
+    { icon: App.ico('money'), label: 'Record a payment', sub: 'An EMI, interest or principal pre-paid', run: pay },
+    id ? null : { icon: App.ico('family'), label: 'Borrowed money', sub: 'From family/friends: no interest, no EMIs', run: () => ADD().borrow && ADD().borrow() },
+    id ? null : { icon: App.ico('bank'), label: 'New loan', sub: 'Home, car, personal, gold: amount, rate, tenure, type or EMI', run: () => ADD().loan && ADD().loan() },
+    { icon: App.ico('percent'), label: 'Rate change', sub: 'New interest rate & effective date from the bank', run: () => ADD().rate && ADD().rate(id) },
+  ].filter(Boolean));
+};
+const savingsMenu = id => addMenu(id ? 'This savings place' : 'Savings', [
+  { icon: App.ico('money'), label: 'Add money', sub: 'Investments into SIP, PPF, FD, etc', run: () => { if (!needSetup()) App.quickAdd({ preset: id ? { type: 'savings', savings_id: id } : { type: 'savings' } }); } },
+  id ? null : { icon: App.ico('piggy'), label: 'New place', sub: 'Mutual funds, PPF, EPF, NPS, FD, etc', run: () => ADD().place && ADD().place() },
+  { icon: App.ico('chart'), label: 'Update value', sub: 'Update portfolio values/standings.', run: () => ADD().value && ADD().value(id) },
+].filter(Boolean));
+const worthMenu = () => addMenu('Worth', [
+  { icon: App.ico('money'), label: 'Loan payment', sub: 'An EMI, interest or principal pre-paid', run: () => { if (!needSetup()) App.quickAdd({ preset: { type: 'loan' } }); } },
+  { icon: App.ico('piggy'), label: 'Money into savings', sub: 'Investments into SIP, PPF, FD, etc', run: () => { if (!needSetup()) App.quickAdd({ preset: { type: 'savings' } }); } },
+  { icon: App.ico('bank'), label: 'New loan', sub: 'Home, car, personal, gold: amount, rate, tenure, type or EMI', run: () => ADD().loan && ADD().loan() },
+  { icon: App.ico('trend'), label: 'New savings place', sub: 'Mutual funds, PPF, EPF, NPS, FD, etc', run: () => ADD().place && ADD().place() },
+  { icon: App.ico('chart'), label: 'Update a value', sub: 'Update portfolio values/standings.', run: () => ADD().value && ADD().value() },
+]);
+/* Ahead (the last button in the bar): a small chooser above the bar, one tile for each Ahead feature that is on
+   (core/features.js): Loans · Savings · Recurring / Events · Bombs */
+const aheadPick = async () => {
+  const open = document.querySelector('dialog.ahead-pick' + App.OPEN.slice(6)); if (open) { open.close2(); return; }
+  const other = document.querySelector('dialog.docked' + App.OPEN.slice(6));   // the + menu (or another) is up: it goes first, never two stacked
+  if (other) { other.close2(); await new Promise(r => setTimeout(r, 200)); }
+  const tiles = App.features.ahead();
+  const tile = (id, t) => '<button type="button" class="ap-t" data-go="' + t.go + '"><span class="ap-i" style="--h:' + t.hue + '">' + App.ico(t.icon) + '</span><b>' + t.title + '</b><span class="ap-s" data-aps="' + id + '">…</span></button>';
+  App.markTab('ahead', true);                                          // Ahead lights up while its chooser is open
+  const d = App.bsheet({ title: 'Ahead', cls: 'menu ahead-pick', focus: false, dock: true, onClose: () => App.markTab(null, true), body: '<div class="ap-row" data-ap>' +
+    tiles.map(x => tile(x[0], x[1])).join('') + '</div>' });
+  d.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { location.hash = b.dataset.go; d.close2(); } });
+  if (App.guide && App.guide.first) App.guide.first('ahead');           // the first time: what each of the five is
+  try {
+    const cur = App.today().slice(0, 7);
+    const [ln, sv, pl, rc, ev] = await Promise.all([App.api.get('/api/loans'), App.api.get('/api/savings'), App.api.get('/api/setup/planned_items').catch(() => ({ rows: [] })), App.api.get('/api/setup/recurring').catch(() => ({ rows: [] })), App.api.get('/api/events').catch(() => ({ events: [] }))]);
+    const loans = (ln.loans || []).filter(l => l.active !== 0 && l.status !== 'closed'), places = (sv.places || []).filter(p => p.active !== 0);
+    const ones = (pl.rows || []).filter(o => o.month >= cur).sort((a, b) => (a.month + String(a.day || 1).padStart(2, '0') < b.month + String(b.day || 1).padStart(2, '0') ? -1 : 1));
+    const evs = (ev.events || []).filter(e => e.state !== 'done'), evNow = evs.find(e => e.def && e.state === 'on') || evs.find(e => e.state === 'on') || evs[0];   // p100: my default, else one on now
+    const dm = o => (o.day ? Number(o.day) + ' ' : '') + App.MN[Number(o.month.slice(5, 7)) - 1].slice(0, 3);
+    const recs = (rc.rows || []).filter(r => r.active !== 0);
+    const nxt = App.nextDue ? recs.map(r => ({ r, d: App.nextDue(r) })).filter(x => x.d).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0))[0] : null;
+    const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+    const dmy = d => Number(d.slice(8, 10)) + ' ' + App.MN[Number(d.slice(5, 7)) - 1].slice(0, 3);
+    // two clean lines under each title (#28: "2 · ₹6.08L / left" broke in odd places)
+    const subs = { loans: loans.length ? [App.money((ln.family && ln.family.outstanding) || 0) + ' left', plural(loans.length, 'loan')] : ['None yet'],
+      savings: places.length ? [App.money((sv.totals && sv.totals.value_now) || 0), plural(places.length, 'place')] : ['None yet'],
+      recurring: nxt ? ['Next: ' + nxt.r.name, dmy(nxt.d)] : recs.length ? [recs.length + ' set'] : ['None yet'],
+      events: evNow ? [evNow.name, evNow.over > 0.5 ? App.money(evNow.over) + ' over' : App.money(evNow.left) + ' left'] : ['None yet'],
+      bombs: ones.length ? [ones[0].description || 'Next', dm(ones[0])] : ['None yet'] };
+    d.querySelectorAll('[data-aps]').forEach(s => { s.innerHTML = (subs[s.dataset.aps] || ['']).map(x => '<span>' + esc(x) + '</span>').join(''); });
+  } catch (e) { d.querySelectorAll('.ap-s').forEach(s => { s.textContent = ''; }); }
+};
+document.addEventListener('click', e => { if (e.target.closest('[data-ahead]')) { e.preventDefault(); aheadPick(); } });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('[data-ahead]')) { e.preventDefault(); aheadPick(); } });
+/* the + in the middle of the bottom bar offers only what the page you are on needs (#10): one thing opens straight away,
+   a few are a short list; pages with nothing of their own (Home, Activity, Setup…) add an entry */
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-bnav-add]')) return;
+  const open = document.querySelector('dialog.docked' + App.OPEN.slice(6));            // the + is a ✕ now: close
+  if (open) { open.close2(); return; }
+  if (!App.opt || (App.setupActive ? App.setupActive() : noSetup())) { location.hash = '#/welcome'; return; }
+  const h = location.hash, p = h.replace(/^#\/?/, '').split('?')[0];
+  const s = p === 'settings' ? (h.match(/[?&]s=([a-z_]+)/) || [])[1] : null, id = Number((h.match(/[?&]id=(\d+)/) || [])[1]) || null;
+  const own = document.querySelector('main [data-pageplus], [data-pageplus]');      // the page's own add (hidden)
+  if (p === 'worth') worthMenu();
+  else if (p === 'loans' || s === 'loans') loanMenu();
+  else if (s === 'loan' && id) loanMenu(id);
+  else if (p === 'savings' || s === 'savings') savingsMenu();
+  else if (s === 'place' && id) savingsMenu(id);
+  else if (own) own.click();
+  else if (p === 'planned' || p === 'bombs') { if (ADD().bomb) ADD().bomb(); }
+  else if (p === 'events') { if (ADD().event) ADD().event(); }
+  else addPick();
+});
+
+/* + on Home and Activity: "What are you adding?" above the bar, in Ahead's tiles (#6, preview p90 B): Expense, Refund
+   (p94) and Income on top, Savings, Loan and Transfer below, each with a few words on what it is. */
+const TYPE_WORD = { expense: 'expense', income: 'income', savings: 'savings', loan: 'loan payment', transfer: 'transfer' };
+const addPick = async () => {
+  const tile = (t, ic, hue, title, sub) => '<button type="button" class="ap-t" data-addtype="' + t + '" aria-label="' + esc(title + ': ' + sub) + '"><span class="ap-i" style="--h:' + hue + '">' + App.ico(ic) + '</span><b>' + title + '</b><span class="ap-s"><span>' + sub + '</span></span></button>';
+  const d = App.bsheet({ title: 'What are you adding?', cls: 'menu add-pick', focus: false, dock: true, body:
+    '<div class="ap-row">' + tile('expense', 'down', '#dd7272', 'Expense', 'Money spent') + tile('refund', 'back', '#36b3a8', 'Refund', 'Money back') + tile('income', 'up', '#3fb58a', 'Income', 'Money in') + '</div>' +
+    '<div class="ap-row ad-2">' + tile('savings', 'piggy', '#4e9fd1', 'Savings', 'SIP, PPF, FD') + tile('loan', 'bank', '#e0a24f', 'Loan', 'EMI, interest') + tile('transfer', 'repeat', '#9a7fd8', 'Transfer', 'Bank to bank') + '</div>' });
+  const go = preset => { d.close2(); setTimeout(() => App.quickAdd(preset.type === 'refund' ? { refund: true } : { preset }), 140); };
+  if (App.guide && App.guide.first) App.guide.first('add');             // the first time: what each kind of entry is
+  d.addEventListener('click', e => { const t = e.target.closest('[data-addtype]'); if (t) return go({ type: t.dataset.addtype }); });
+};
+
+
+const setupCard = '<div class="ph-card ph-empty">Set up your family and accounts first.<br><a class="btn primary" href="#/welcome">Start setup</a></div>';
+/* a date n days after iso (n < 0: before) */
+const addDays = (iso, n) => App.ymd(new Date(new Date(iso + 'T00:00:00').getTime() + n * 864e5));
+
+/* ---------- usage: which categories / methods / accounts get used most (orders the chips) ---------- */
+let usage = null, usageP = null;
+const blankUsage = () => ({ cat: {}, catMe: {}, meth: {}, lastMeth: {}, lastAcct: {}, forCat: {}, methCat: {}, acctMeth: {}, notes: {} });
+/* how things are usually paid is remembered per person (this phone's person), not for the whole family */
+const mine = e => { const m = App.me(); return !m || !e.person_id || Number(e.person_id) === Number(m.id); };
+const count = (u, e) => {
+  if (e.category_id) u.cat[e.category_id] = (u.cat[e.category_id] || 0) + 1;
+  if (!mine(e)) return;
+  if (e.category_id) u.catMe[e.category_id] = (u.catMe[e.category_id] || 0) + 1;   // this phone's person's own picks
+  if (e.method) { const k = e.type + '|' + e.method; u.meth[k] = (u.meth[k] || 0) + 1; u.lastMeth[e.type] = e.method; }
+  if (e.method && e.account_id) { u.lastAcct[e.method] = e.account_id; const m = u.acctMeth[e.method] = u.acctMeth[e.method] || {}; m[e.account_id] = (m[e.account_id] || 0) + 1; }   // UPI mostly from HDFC
+  if (e.method && e.category_id) u.methCat[e.category_id] = e.method;   // how this category is usually paid
+  if (e.type === 'expense' && e.category_id && e.status !== 'pending' && Number(e.amount) > 0) {   // who the last 4 were for (0 = Family)
+    const l = u.forCat[e.category_id] = u.forCat[e.category_id] || []; l.push(Number(e.for_id) || 0); if (l.length > 4) l.shift();
+  }
+};
+App.catCounts = () => { if (!usage) loadUsage(); return usage; };   // the counts (cat: the family's, catMe: this phone's person's), null until loaded
+App.catUsage = () => loadUsage();   // the same, once loaded (a promise)
+App.catUse = () => { const u = App.catCounts(); return !u ? {} : App.catTops && App.catTops.on() ? u.catMe : u.cat; };   // setup forms list the most used first (core/phone-cattop.js)
+const loadUsage = () => {
+  if (usage) return Promise.resolve(usage);
+  if (!usageP) {
+    const to = App.today(), from = App.addMonths(to.slice(0, 7), -2) + '-01';   // the last 3 months order the categories
+    usageP = App.api.get('/api/ledger?' + App.qs({ from, to })).then(d => {
+      const u = blankUsage();
+      d.entries.slice().reverse().forEach(e => count(u, e));   // oldest first, so "last" ends on the newest
+      usage = u; return u;
+    }).catch(() => { usage = blankUsage(); return usage; });
+  }
+  return usageP;
+};
+
+/* ---------- one entry as a row ---------- */
+/* a refund (p94): a spend with a minus amount. It keeps its category's icon, wears a REFUND tag like the SMS one, and
+   shows the money that came back in green */
+const isRefund = e => e.type === 'expense' && Number(e.amount) < 0;
+const tagsFor = e => (isRefund(e) ? (/"k":"o"/.test(e.split || '') ? '<em class="smtag rftag" title="The others’ part of a shared-trip spend: not your spending">SHARED</em>' : '<em class="smtag rftag" title="Money back on a purchase">REFUND</em>') : '') + (e.source === 'sms' ? '<em class="smtag" title="From a bank text">SMS</em>' : '') +
+  (e.event && e.type === 'expense' ? '<em class="smtag evtag" title="Part of an event">' + App.ico('paperplane') + esc(e.event) + '</em>' : '');   // p97
+const amtText = e => (e.type === 'income' || isRefund(e) ? '+' : '') + App.inr(Math.abs(e.amount));
+const entryName = e => e.category || e.description || typeLabel(e.type);
+/* who paid, how, and from which bank sit under the amount at a fixed spot (#29), so a long note never pushes them around:
+   the person's photo or initial, the way of paying as its picture, the bank in words on its colour; all 22px high */
+const entryTags = e => {
+  const acc = id => (App.opt.accounts || []).find(a => a.id === id), t = [];
+  if (e.person_id) t.push(App.face(e.person_id, 'et-f'));
+  if (e.type !== 'transfer' && e.method && e.method !== 'Cash') t.push('<span class="et-pw" title="' + esc(e.method) + '">' + App.payTag(e.method) + '</span>');
+  const tag = (id, nm) => { const a = acc(id); return a ? App.acctTag(a) : nm ? '<span class="et-b">' + esc(String(nm).split(' ')[0]) + '</span>' : ''; };
+  if (e.type === 'transfer') t.push(tag(e.account_id, e.account) + '<i class="et-to" aria-hidden="true">→</i>' + tag(e.to_account_id, e.to_account));
+  else if (e.account_id || e.account) t.push(tag(e.account_id, e.account));
+  else if (e.method === 'Cash') t.push(App.cashTag());
+  return t.length ? '<span class="et">' + t.join('') + '</span>' : '';
+};
+/* who a spend was for, as a picture at the start of its note line (#3): their face, or a house for the whole family.
+   Every spend has one; other kinds of entry have no "for". */
+const forMark = e => (e.type !== 'expense' ? '' : Number(e.for_id) ? App.face(e.for_id, 'et-fm')
+  : '<span class="et-fm fam" title="For the family">' + App.ico('home') + '</span>');
+const subLine = (e, sub, dc) => { const m = forMark(e); return m || sub.length || dc ? '<span class="nm-s">' + m + (sub.length ? '<span class="t">' + esc(sub.join(' · ')) + '</span>' : '') + (dc ? '<span class="dc4" title="Debit card">••' + esc(dc) + '</span>' : '') + '</span>' : ''; };   // dc (p104): the debit card's last 4, never cut off
+const entryRow = (e, { confirm = false, due = false } = {}) => {
+  const name = entryName(e), sub = [];
+  if (due) sub.push('due ' + Number(e.date.slice(8)) + ' ' + App.MN[Number(e.date.slice(5, 7)) - 1]);
+  if (e.type === 'loan' && e.loan) sub.push(e.loan);
+  else if (e.type === 'savings' && e.savings) sub.push(e.savings);
+  if (e.category && e.description && e.description.toLowerCase() !== e.category.toLowerCase()) sub.push(e.description);
+  if (e.type === 'expense' && /"by":"(?!us")/.test(e.split || '')) { const sp = App.trip.spec(e); if (sp && sp.n) sub.push(sp.n + ' paid ' + App.inr(sp.t)); }
+  else if (e.type === 'expense' && /"py":/.test(e.split || '')) { const sp = App.trip.spec(e); if (sp && sp.n) sub.push('With ' + sp.n + ' · ' + App.inr(sp.t) + ' in all'); }   // several paid, us too: this is what we paid   // p99: someone on a shared trip paid; this is our share
+  const dc = e.card || (e.card_id && ((App.opt.debit_cards || []).find(c => c.id === e.card_id) || {}).last4);   // p104: the debit card it was paid with
+  const aria = [e.type === 'expense' ? 'for ' + (e.for_person || 'the family') : '', e.person, e.method, dc ? 'card ending ' + dc : '', e.type === 'transfer' ? (e.account || '?') + ' to ' + (e.to_account || '?') : e.account].filter(Boolean).join(', ');
+  const cls = e.type === 'income' || isRefund(e) ? 'in' : e.type === 'transfer' ? 'mv' : e.type === 'savings' ? 'sav' : '';
+  const pend = e.status === 'pending', unsynced = !!(SY() && SY().isPending('entries', e.id));
+  return '<div class="ph-row' + (pend ? ' pending' : '') + (unsynced ? ' sy-pend' : '') + '" role="button" tabindex="0" data-eid="' + e.id + '" aria-label="' + esc(name + (isRefund(e) ? ', refund ' : ', ') + App.inr(Math.abs(e.amount)) + (aria ? ', ' + aria : '') + (pend ? ', to confirm' : '') + (unsynced ? ', not synced yet' : '')) + '">' +
+    '<span class="ic" style="--h:' + App.hue(name) + '">' + App.iconFor(name, e.type) + '</span>' +
+    '<span class="nm"><b>' + esc(name) + tagsFor(e) + '</b>' + subLine(e, sub, dc) + '</span>' +
+    '<span class="am"><span class="amt ' + cls + '">' + amtText(e) + '</span>' +
+    (pend ? (confirm ? '<button type="button" class="ph-confirm" data-confirm="' + e.id + '">Confirm</button>' : '<span class="badge">To confirm</span>') : entryTags(e)) + '</span></div>';
+};
+const dayLabel = iso => { const [y, m, d] = iso.split('-').map(Number); const dt = new Date(y, m - 1, d); return (iso === App.today() ? 'Today' : DOW[dt.getDay()]) + ', ' + d + ' ' + App.MN[m - 1]; };
+
+/* shared clicks on Home and Ledger: month, add, open a row, confirm */
+const wire = (el, entries) => {
+  const byId = id => entries.find(x => String(x.id) === String(id));
+  el.addEventListener('click', async e => {
+    const t = e.target;
+    const ms = t.closest('[data-mshift]'); if (ms) return shiftPeriod(Number(ms.dataset.mshift));
+    if (t.closest('[data-mpick]')) return openPicker();
+    if (t.closest('[data-mnow]')) return setMonth(App.today().slice(0, 7));
+    if (t.closest('[data-add]')) return App.quickAdd();
+    const cf = t.closest('[data-confirm]');
+    if (cf) {
+      cf.disabled = true;
+      try { await App.api.post('/api/ledger/' + cf.dataset.confirm + '/confirm', {}); App.toast('Confirmed'); App.refresh(); }
+      catch (ex) { App.fail(ex); cf.disabled = false; }
+      return;
+    }
+    const row = t.closest('[data-eid]'); if (row) { const en = byId(row.dataset.eid); if (en) App.quickAdd({ entry: en }); }
+  });
+  el.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-eid]')) { e.preventDefault(); e.target.click(); } });
+};
+
+
+/* for the screens in the other phone-*.js files */
+App.ph = { DOW, FULL, I, PARTS, SY, TYPES, TYPE_WORD, addDays, amtText, blankUsage, count, curPeriod, dayLabel,
+  entryName, entryRow, isRefund, isSingle, loadUsage, monthBar, monthName, monthRange, monthsIn, noSetup, nowRow,
+  openPicker, period, rangeName, setMonth, setupCard, shiftPeriod, shortM, store, subLine, tagsFor, topBar,
+  typeLabel, usageNow: () => usage, wire };
+})();

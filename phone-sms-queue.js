@@ -1,0 +1,180 @@
+/*! Copyright (c) 2026 RuPeace. All rights reserved. This code is not open source: copying, changing, redistributing or reusing it, in whole or in part, is not allowed without written permission. */
+/* RuPeace: Bank messages, the queue: saving what was approved (in a notification or the review list) as entries,
+   money back on a purchase, shared-trip settle-ups. Part of Bank messages (they share M = App.pm). */
+(function () {
+  const M = App.pm;
+  const { esc, A, smsMark, ls, noAcct, acct, resolveCard, cardWay, holderOf, pkey, tup, step, guessOf, learnt, forPick, forOf,
+    evOf, saveLearn, wAsk } = M;
+
+  /* ---------- the queue: save what was approved, keep what waits ---------- */
+  /* "already added" (match.kind dup, from the phone's reader): one hand-typed row answers one text, the earliest one, on
+     the same day; a row a text added never answers another text (older readers still send those). */
+  const oneDup = q => {
+    if (!M.ctxLast || !M.ctxLast.recent) return q;                       // not known yet: as the reader said
+    const rec = new Map(((M.ctxLast && M.ctxLast.recent) || []).map(r => [String(r.id), r])), used = new Set();
+    q.filter(it => it.match && it.match.kind === 'dup').sort((a, b) => (Number(a.ts) || 0) - (Number(b.ts) || 0)).forEach(it => {
+      const r = rec.get(String(it.match.id)), k = String(it.match.id);
+      if (!r || r.date !== it.date || used.has(k)) { delete it.match; return; }
+      used.add(k);
+    });
+    return q;
+  };
+  const read = () => { try { const r = JSON.parse(A().smsQueue()); M.Q = oneDup((r.queue || []).map(resolveCard)); const sk = JSON.parse(r.skip || '[]'); if (sk.length) ls.set('rp.sms.skipPayees', Array.from(new Set(ls.get('rp.sms.skipPayees', []).concat(sk)))); } catch (e) { M.Q = []; if (App.applog && A() && A().smsQueue) App.applog.log('textq', { x: e && e.message }); } return M.Q; };
+  const waiting = () => M.Q.filter(it => it.state === 'new');
+  const unread = () => M.Q.filter(it => it.state === 'unread');
+  const method = it => { const a = acct(it.account_id), b = String(it.body || '').toLowerCase();
+    return it.card_id ? cardWay(it) : /^(wspend|wback)$/.test(it.wkind || '') ? 'UPI' : a && a.kind === 'card' ? 'Credit card' : /\b(chq|cheque|clg)\b/.test(b) ? 'Cheque' : /\bupi\b|vpa/.test(b) ? 'UPI' : /neft|imps|rtgs/.test(b) ? 'Bank transfer' : /\b(nach|ecs|e-?mandate|auto-?debit)\b/.test(b) ? 'Auto-debit' : /debit card|\bpos\b/.test(b) ? 'Debit card' : /atm|cash w/.test(b) ? 'Cash' : 'Other'; };
+  const bodyOf = (it, o) => {
+    const t = (o && o.type) || it.type, me = App.me();
+    const rid = id => (Number(id) < 0 && App.sync && App.sync.realId ? App.sync.realId('accounts', Number(id)) : id);   // an account added offline since (p106: a new wallet)
+    const b = { date: it.date, type: t, amount: it.amount, account_id: rid(it.account_id) || null, description: (it.note != null && it.note !== '' ? String(it.note) : it.payee) || '', person_id: holderOf(it) || (me ? me.id : null), source: 'sms' };
+    if (it.card_id) b.card_id = it.card_id;                           // p104: the server keeps it only on that card's own account
+    if (t === 'transfer') b.to_account_id = rid(it.to_account_id) || null; else { b.category_id = it.category_id || null; if (t !== 'income') b.method = method(it); }
+    if (t === 'savings') b.savings_id = it.savings_id || null;
+    if (t === 'expense' && Number(it.amount) > 0 && !isBack(it)) { b.for_id = it.for_id != null ? (Number(it.for_id) || null) : forOf(it); const ev = evOf(it, b.category_id); b.event_id = ev ? ev.id : null; if (ev && Number(ev.for_id) > 0) b.for_id = Number(ev.for_id); if (ev && App.trip && App.trip.of(ev)) b.split = JSON.stringify({ by: 'us', t: Number(it.amount) }); }   // p97; p98: an event for someone makes it theirs
+    return Object.assign(b, o || {});
+  };
+  const learn = (it, b) => {
+    const k = pkey(it.payee); if (!k || !b) return;
+    const L = learnt(), nv = step(guessOf(L[k], M.fam[k]), tup(b)); delete L[k]; L[k] = nv; ls.set('rp.sms.learn', L);   // newest last (the Sheet keeps the newest 600)
+    if (b.type === 'expense' && Number(b.amount) > 0) forPick(k, b.for_id);   // p97: who it was for
+    saveLearn();
+  };
+  /* p94: money back on a purchase. A text saying refund or reversal (not cashback) is a refund: RuPeace looks for the
+     purchase it came back on (the same card or account, before the text, with that much still not refunded, the shop's
+     name in its note first) and saves it as a refund on it. A reversal of the same amount a few days after a payment is
+     that payment failing: Cancel both, or Keep both. Cashback stays income. */
+  const TAXREF = /(income ?tax|\bcbdt\b|\bcpc\b|\btds\b|\bitr\b|\bgst\b).{0,40}refund|refund.{0,40}(income ?tax|\bcbdt\b|\bitr\b)/i;   // a tax refund is income (SmsParser TAXREF)
+  const isBack = it => it.type === 'income' && !it.kind && !it.plain && /\b(refund(ed)?|revers(al|ed)|chargeback)\b/i.test(it.body || '') && !/cash ?back/i.test(it.body || '') && !TAXREF.test(String(it.body || '').replace(/\s+/g, ' '));
+  let buysAt = 0;   // recent purchases (4 months), for matching
+  const loadBuys = async force => {
+    if (M.BUYS && !force && Date.now() - buysAt < 60000) return M.BUYS;
+    const to = App.today(), from = App.addMonths(to.slice(0, 7), -3) + '-01';
+    try { const r = await App.api.get('/api/ledger?' + App.qs({ from, to })); M.BUYS = (r.entries || []).filter(e => e.type === 'expense' && e.status === 'done' && Number(e.amount) > 0); buysAt = Date.now(); }
+    catch (e) { M.BUYS = M.BUYS || []; }
+    return M.BUYS;
+  };
+  const leftOn = p => Math.round((Number(p.amount) - (Number(p.refunded) || 0)) * 100) / 100;
+  const daysApart = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  const buyFor = it => {
+    if (!isBack(it) || !M.BUYS) return { best: null, n: 0, failed: null };
+    const pk = pkey(it.payee);
+    const list = M.BUYS.filter(p => (!it.account_id || Number(p.account_id) === Number(it.account_id)) && p.date <= it.date && daysApart(p.date, it.date) <= 120 && leftOn(p) >= it.amount - 0.005)
+      .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id));
+    // the same amount back within a week, on a "reversal": the payment failed
+    const failed = /revers/i.test(it.body || '') ? list.find(p => Math.abs(p.amount - it.amount) < 0.005 && daysApart(p.date, it.date) <= 7 && !(p.refunded > 0)) || null : null;
+    const shop = pk.length >= 3 ? list.filter(p => { const d = pkey(p.description); return d && (d.indexOf(pk) >= 0 || pk.indexOf(d) >= 0); }) : [];
+    const same = list.filter(p => Math.abs(leftOn(p) - it.amount) < 0.005);
+    const best = shop.length === 1 ? shop[0] : shop.length > 1 ? (shop.find(p => Math.abs(leftOn(p) - it.amount) < 0.005) || null) : same.length === 1 ? same[0] : list.length === 1 ? list[0] : null;
+    // or the debit text of that payment is still waiting here, not added yet
+    const failedText = !failed && /revers/i.test(it.body || '') ? M.Q.find(x => x.state === 'new' && x.key !== it.key && x.type === 'expense' && !x.kind && Math.abs(x.amount - it.amount) < 0.005 &&
+      (!it.account_id || Number(x.account_id) === Number(it.account_id)) && x.date <= it.date && daysApart(x.date, it.date) <= 7) || null : null;
+    return { best, n: list.length, failed, failedText };
+  };
+  const backBody = (it, p) => {
+    const me = App.me();
+    return { date: it.date, type: 'expense', amount: -it.amount, category_id: p.category_id, account_id: it.account_id || p.account_id || null, method: it.card_id ? cardWay(it) : p.method || method(it),
+      person_id: p.person_id || holderOf(it) || (me ? me.id : null), for_id: p.for_id || null, event_id: p.event_id || null, description: it.payee ? it.payee + ' refund' : 'Refund · ' + (p.description || p.category || ''),
+      refund_of: p.id, source: 'sms', card_id: it.card_id || null };
+  };
+  const pName = p => (String(p.description || '').trim() || p.category || 'a purchase');
+  const pDay = iso => Number(String(iso).slice(8, 10)) + ' ' + App.MN[Number(String(iso).slice(5, 7)) - 1];
+  /* the refund form, opened from a text: MATCHED to the purchase it found (tap to pick another), or asking which */
+  const backForm = (it, sheet, p) => {
+    if (sheet) sheet.close2();
+    const a = acct(it.account_id), me = App.me();
+    const text = 'From ' + esc(M.bank(it)) + '’s text on ' + esc(pDay(it.date)) + ': <b>' + esc(App.inr(it.amount)) + ' back' + (it.payee ? ' from ' + esc(it.payee) : '') + '</b>. ' +
+      (p ? 'Matched to the purchase it came from. Tap it to pick another.' : 'Which purchase was it? Pick it below and it comes off that category.');
+    const preset = { date: it.date, account_id: it.account_id || null, method: method(it), person_id: holderOf(it) || (a && a.owner_id) || (me ? me.id : null) };
+    if (p) Object.assign(preset, { account_id: it.account_id || p.account_id || null });
+    setTimeout(() => App.quickAdd({ refund: true, of: p || null, matched: !!p, amount: it.amount, desc: it.payee ? it.payee + ' refund' : '', preset, extra: smsExtra(it), note: M.note(text),
+      onSaved: () => { smsMark(JSON.stringify([it.key]), 'done'); it.state = 'done'; M.BUYS = null; M.paintStrip(); } }), sheet ? 230 : 0);
+  };
+  const smsExtra = it => (it.card_id ? { source: 'sms', card_id: it.card_id } : { source: 'sms' });   // p104: the card goes with it (kept while its account is)
+  const special = it => it.kind === 'mandate' || it.kind === 'fx';      // an autopay set up, a spend in foreign money: each opens its form (p93)
+  const ready = it => special(it) || wAsk(it) ? false : isBack(it) ? !!buyFor(it).best : it.type === 'transfer' ? !!it.account_id && !!it.to_account_id : !!it.account_id && !!it.category_id;
+  const isRec = it => it.match && it.match.kind === 'rec', isDup = it => it.match && it.match.kind === 'dup';
+  /* one text into RuPeace: confirm its matching recurring row, or a new entry */
+  const addOne = async it => {
+    if (isRec(it)) {
+      const id = it.match.id;
+      try {
+        const ch = {}; if (Math.abs(Number(it.match.amount) - it.amount) > 0.004) ch.amount = it.amount; if (it.date && it.date !== it.match.date) ch.date = it.date;
+        if (it.account_id && noAcct.has(id)) { ch.account_id = it.account_id; ch.method = method(it); }   // a Bomb's row had no account: the text says which one paid
+        if (it.card_id) ch.card_id = it.card_id;                          // p104: kept only if the row is on that card's account, paid by debit card
+        if (Object.keys(ch).length) await App.api.put('/api/ledger/' + id, ch);
+        await App.api.post('/api/ledger/' + id + '/confirm', {});
+      } catch (e) { if (!/already confirmed/i.test(e.message || '')) throw e; }   // confirmed already: the text was the same payment
+    } else if (isBack(it)) {
+      const p = buyFor(it).best;
+      if (!p) throw new Error('Which purchase was it?');                 // stays in From messages to pick
+      await App.api.post('/api/ledger', backBody(it, p)); M.BUYS = null;
+    } else {
+      const b = bodyOf(it), r = await App.api.post('/api/ledger', b); learn(it, b);
+      if (b.split && App.trip) await App.trip.others(r && r.row && r.row.id, b, M.EVS.find(e => e.id === b.event_id));   // p99: the others' part of a shared-trip spend
+    }
+    smsMark(JSON.stringify([it.key]), 'done'); it.state = 'done'; M.BALS = null;   // p106: balances changed
+  };
+  /* p99: money in or out during a shared trip (or up to 2 months after it) that fits what someone owes: a settle-up? */
+  let TRIPS = null;
+  const loadTrips = async () => {
+    TRIPS = [];
+    const evs = M.EVS.filter(e => App.trip && App.trip.of(e)); if (!evs.length) return;
+    const from = evs.map(e => e.start_date).sort()[0];
+    const ents = ((await App.api.get('/api/ledger?' + App.qs({ from: App.addMonths(from.slice(0, 7), -2) + '-01', to: App.today() < from ? from : App.today() })).catch(() => ({}))).entries || []);
+    TRIPS = evs.map(ev => ({ ev, plan: App.trip.settle(App.trip.balances(ev, ents).net) }));
+  };
+  const tripAsk = (it, exact) => {
+    if (!TRIPS || !TRIPS.length || !it.account_id || isBack(it) || it.kind) return null;
+    const inn = it.type === 'income', out = it.type === 'expense' && Number(it.amount) > 0; if (!inn && !out) return null;
+    const near = x => it.date >= x.ev.start_date && it.date <= App.addMonths(String(x.ev.end_date || x.ev.closed || App.today()).slice(0, 7), 2) + '-28';
+    const all = []; TRIPS.filter(near).forEach(x => x.plan.forEach(p => { if (inn ? p.t === 'us' : p.f === 'us') all.push({ ev: x.ev, k: inn ? p.f : p.t, a: p.a, toUs: inn }); }));
+    return all.find(x => Math.abs(x.a - Number(it.amount)) <= 1) || (!exact && inn && all.length === 1 && Number(it.amount) <= all[0].a + 1 ? all[0] : null);
+  };
+  const settleOne = async (it, x) => {
+    const me = App.me();
+    await App.api.post('/api/ledger', { date: it.date, type: 'transfer', amount: Number(it.amount), description: 'Settle-up · ' + App.trip.nameOf(x.ev, x.k), person_id: me ? me.id : null, method: '', category_id: null,
+      account_id: x.toUs ? null : it.account_id, to_account_id: x.toUs ? it.account_id : null, event_id: x.ev.id, split: JSON.stringify({ set: x.k }), source: 'sms' });
+    smsMark(JSON.stringify([it.key]), 'done'); it.state = 'done';
+  };
+  let saving = false;
+  const saveApproved = async () => {
+    if (saving) return 0; saving = true;
+    let n = 0;
+    try {
+      if (M.Q.some(x => x.state === 'approved' && isBack(x))) await loadBuys(true);
+      if (M.EVS.some(e => App.trip && App.trip.of(e)) && M.Q.some(x => x.state === 'approved')) await loadTrips().catch(() => {});   // p99
+      for (const it of M.Q.filter(x => x.state === 'approved')) {
+        if (tripAsk(it, true)) { it.state = 'new'; A().smsUpdate(JSON.stringify(it)); continue; }   // a settle-up? asked in From messages
+        try { await addOne(it); n++; }
+        catch (e) { it.state = 'new'; A().smsUpdate(JSON.stringify(it)); if (App.applog) App.applog.log('textsave', { code: App.applog.code(it.key), x: (e && e.message) || '' }); }   // something missing (a category): back to the list to fix
+      }
+    } finally { saving = false; }
+    return n;
+  };
+
+  /* a payment that failed and came back (p94): Keep both (the spend stays, the money back is a refund on it), or Cancel
+     both (the spend goes, or both texts when it was never added). From the review list or a notification's buttons. */
+  const keepBoth = async (it, sheet, after) => {
+    const m = buyFor(it);
+    try {
+      let p = m.failed;
+      if (!p && m.failedText) { const deb = m.failedText; if (!ready(deb)) return M.change(deb, sheet); p = (await App.api.post('/api/ledger', bodyOf(deb))).row; learn(deb, bodyOf(deb)); smsMark(JSON.stringify([deb.key]), 'done'); }
+      if (!p) return backForm(it, sheet, null);
+      await App.api.post('/api/ledger', backBody(it, p)); smsMark(JSON.stringify([it.key]), 'done'); it.state = 'done';
+      App.toast('Both kept'); await loadBuys(true); if (after) after(); M.paintStrip(); App.refresh();
+    } catch (err) { App.fail(err); }
+  };
+  const cancelBoth = async (it, after) => {
+    const m = buyFor(it), p = m.failed;
+    if (!p && m.failedText) { smsMark(JSON.stringify([it.key, m.failedText.key]), 'ignored'); App.toast('Both texts left out'); if (after) after(); M.paintStrip(); return; }
+    if (!p) return backForm(it, null, null);
+    if (!(await App.confirm(pName(p) + ' · ' + App.inr(p.amount) + ' on ' + pDay(p.date) + ' will be removed, and this text left out.', { okLabel: 'Cancel both', cancelLabel: 'Not now', danger: true, title: 'The payment failed?' }))) return;
+    try { await App.api.del('/api/ledger/' + p.id); smsMark(JSON.stringify([it.key]), 'done'); it.state = 'done'; App.toast('Payment and refund cancelled'); await loadBuys(true); if (after) after(); M.paintStrip(); App.refresh(); } catch (err) { App.fail(err); }
+  };
+
+
+  Object.assign(M, { addOne, backForm, bodyOf, buyFor, cancelBoth, isBack, isDup, isRec, keepBoth, learn, leftOn,
+    loadBuys, loadTrips, method, pDay, pName, read, ready, saveApproved, settleOne, smsExtra, special, tripAsk,
+    unread, waiting });
+})();

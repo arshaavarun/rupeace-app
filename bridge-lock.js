@@ -1,0 +1,110 @@
+/*! Copyright (c) 2026 RuPeace. All rights reserved. This code is not open source: copying, changing, redistributing or reusing it, in whole or in part, is not allowed without written permission. */
+/* RuPeace — the app lock (fingerprint or this phone's PIN, again after a few minutes away) and Settings → Security.
+   Part of the link to Google, after bridge-hero.js. */
+(function () {
+'use strict';
+const B = window.App && App.br;
+if (!B) return;                                // not in the app: bridge.js showed the download page
+const { DRIVE, HICON, esc, uid, heroBox, pinPad, pinSetup, lockGet, lockSet, pinHash } = B;
+
+/** The lock: fingerprint first if it is on, the PIN otherwise. Five wrong PINs: sign in with Google again. */
+let locking = null, hiddenAt = 0;
+const LOCK_AFTER = 120000;
+function appLock() {
+  if (locking) return locking;
+  const st = lockGet();
+  if (!st) {                                                       // a family but no PIN yet on this phone
+    locking = (async () => { const box = heroBox('Set a PIN'); await pinSetup(box); box.close(); })().finally(() => { locking = null; });
+    return locking;
+  }
+  locking = new Promise(done => {
+    const box = heroBox('Unlock RuPeace');
+    const name = (B.fam && B.fam.name) || 'RuPeace';
+    const open = () => { const s = lockGet(); s.fails = 0; lockSet(s); box.close(); done(); };
+    const tryBio = async () => {
+      // the phone's prompt covers the lower half: the greeting goes in the teal part above it, nothing hides below
+      box.show({ hero: 'full', icon: 'rupee', name: 'RuPeace', hsub: name + '\nTouch the sensor to unlock', body: '<div class="hx-sp"></div>' });
+      const r = await RPDrive.native('biometric', { title: 'Unlock RuPeace', subtitle: name });
+      if (r.ok) return open();
+      bioCard();                                                     // the prompt was closed: the card with the button and Use PIN
+    };
+    const bioView = () => tryBio();
+    const bioCard = () => {
+      const inn = box.show({ hero: 'tall', icon: 'rupee', name, body:
+        '<p class="hx-s hx-c">Welcome back</p><button class="hx-fp" type="button" data-bio aria-label="Unlock with fingerprint">' + HICON.fp + '</button>' +
+        '<p class="hx-s hx-c" style="font-size:13px">Touch the sensor</p><div class="hx-sp"></div><button class="hx-link" type="button" data-pin>Use PIN</button>' });
+      inn.querySelector('[data-bio]').onclick = tryBio;
+      inn.querySelector('[data-pin]').onclick = () => ask();
+    };
+    const ask = async err => {                                      // err: why it asks again (a wrong PIN), kept on the new pad
+      const pin = await pinPad(box, { title: 'Enter your PIN', sub: esc(name), icon: 'rupee', err, extra: st.bio ? '<button class="hx-link" type="button" data-usebio>Use fingerprint</button>' : '' });
+      const s = lockGet();
+      if ((await pinHash(pin, s.salt)) === s.hash) return open();
+      s.fails = (s.fails || 0) + 1; lockSet(s);
+      if (s.fails >= 5) {                                          // too many: prove it is you with Google again
+        lockSet(null); box.close();
+        try { await RPDrive.signOut(); } catch (e) { /* ignore */ }
+        await B.driveSignIn(true);
+        done(); return;
+      }
+      const m = 'Wrong PIN. ' + (5 - s.fails) + (5 - s.fails === 1 ? ' try left.' : ' tries left.');
+      box.pinReset(m);
+      await new Promise(r => setTimeout(r, 700));
+      ask(m);
+    };
+    box.addEventListener('click', e => { if (e.target.closest('[data-usebio]')) bioView(); });
+    if (st.bio) bioView(); else ask();
+  }).finally(() => { locking = null; hiddenAt = 0; });
+  return locking;
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') hiddenAt = Date.now(); });
+/* Settings → Security (core/phone-settings.js S.security) */
+App.security = DRIVE ? {
+  state: () => { const b = (RPDrive.features && RPDrive.features.biometric) || ''; return { bio: !!(lockGet() || {}).bio, bioAvailable: b === 'ready' || b === 'device' }; },
+  lockNow: () => appLock(),
+  setBio: async on => {
+    const st = lockGet(); if (!st) return false;
+    if (on) { const r = await RPDrive.native('biometric', { title: 'Turn on fingerprint unlock', subtitle: 'Touch the sensor or look at the phone' }); if (!r.ok) return false; }
+    st.bio = !!on; lockSet(st); return true;
+  },
+  changePin: async () => {
+    const st = lockGet(); if (!st) return false;
+    const box = heroBox('Change PIN');
+    let again = '';                                                  // why it asks again, kept on the next pad
+    try {
+      for (let tries = 0; ; tries++) {                               // the current PIN first
+        const cur = await pinPad(box, { title: 'Current PIN', sub: 'To change it, type the PIN you use now.', back: 'Cancel', err: again }); again = '';
+        if (cur === null) { box.close(); return false; }
+        if ((await pinHash(cur, st.salt)) === st.hash) break;
+        if (tries >= 4) { box.close(); App.toast('Too many tries. Try again later.', true); return false; }
+        again = 'That isn’t your PIN. Try again.';
+        box.pinReset(again);
+        await new Promise(r => setTimeout(r, 900));
+      }
+      for (;;) {
+        const a = await pinPad(box, { title: 'New PIN', sub: '4 to 6 digits, for this phone only.', back: 'Cancel', err: again }); again = '';
+        if (a === null) { box.close(); return false; }
+        const b = await pinPad(box, { title: 'Once more', sub: 'Type the new PIN again.', back: 'Change the PIN' });
+        if (b === null) continue;                                    // back: type a different new PIN
+        if (a === b) { const salt = uid(); const s2 = lockGet(); s2.salt = salt; s2.hash = await pinHash(a, salt); s2.fails = 0; lockSet(s2); break; }
+        again = "The two PINs didn't match. Let's start again.";
+        box.pinReset(again);
+        await new Promise(r => setTimeout(r, 1000));
+      }
+      box.close(); return true;
+    } catch (e) { box.close(); return false; }
+  },
+} : null;
+// only once this phone has a PIN and sign-in is over: someone who stepped away while creating their PIN came back to
+// a second "Create a PIN" under the first, and had to do it all twice
+const lockDue = () => !!(DRIVE && B.fam && lockGet() && !(B.inSignIn && B.inSignIn()) && hiddenAt && Date.now() - hiddenAt > LOCK_AFTER);
+window.RuPeaceResume = () => { if (lockDue()) appLock(); };
+/** fn once the app is unlocked: now, or after the lock that is up (or due: a notification tapped after a while opens
+ *  RuPeace before Android says it is back) has gone */
+App.whenUnlocked = fn => {
+  const p = locking || (lockDue() ? appLock() : null);
+  if (p) p.then(() => setTimeout(fn, 260)); else fn();
+};
+
+B.appLock = appLock;
+})();

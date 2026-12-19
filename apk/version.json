@@ -1,0 +1,13 @@
+{
+  "code": 35,
+  "name": "2.6.7",
+  "url": "RuPeace.apk",
+  "size": 8968749,
+  "sha256": "e1ff71c81959cff4118ad43f320c069b47340913365013c922f4c96bd158e527",
+  "notes": [
+    "Bank messages: the notification now says what each row is (Category, Paid for, Note), with the type under the amount.",
+    "Bank messages: your family's Google photos instead of initials, and a long name no longer pushes the people off the edge.",
+    "Bank messages: adding one notification no longer clears the others waiting, and Edit note shows the note you're changing.",
+    "Samsung phones: a RuPeace line with the type and time on top of the notification, closed and when opened in a group."
+  ]
+}
