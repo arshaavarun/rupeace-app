@@ -1,0 +1,358 @@
+{
+  "_about": "Reading rules for Bank messages (app 2.1). Published with the screens, so a change here reaches every phone in minutes without a new app. banks: the core of bank sender names (AX-HDFCBK-S -> HDFCBK); skip: extra words that mean 'not a payment'; merchants: [words, the category icon it means (core/core.js ICONS), type, optional words of the category name it prefers]; the first rule whose words are in the payee or the text wins, so brands come first and general shop words (hotel, bhavan, medicals, stores...) last. The icon is matched to the family's own category with that icon.",
+  "version": 9,
+  "banks": [
+    "HDFCBK",
+    "HDFCBN",
+    "SBIINB",
+    "SBIUPI",
+    "SBMSMS",
+    "CBSSBI",
+    "ATMSBI",
+    "SBICRD",
+    "ICICIB",
+    "ICICIT",
+    "AXISBK",
+    "AXISBN",
+    "KOTAKB",
+    "KOTAKM",
+    "PNBSMS",
+    "BOIIND",
+    "BOBTXN",
+    "BOBSMS",
+    "CANBNK",
+    "UNIONB",
+    "IDFCFB",
+    "INDUSB",
+    "YESBNK",
+    "AUBANK",
+    "FEDBNK",
+    "IOBCHN",
+    "IDBIBK",
+    "CENTBK",
+    "UCOBNK",
+    "SCBANK",
+    "CITIBK",
+    "HSBCIN",
+    "AMEXIN",
+    "RBLBNK",
+    "DBSBNK",
+    "PAYTMB",
+    "AIRBNK",
+    "JUPITR",
+    "FIMONY",
+    "ONECRD",
+    "SLCEIT",
+    "KVBANK",
+    "TMBANK",
+    "CUBANK",
+    "SIBSMS",
+    "KARBNK",
+    "IPBMSG",
+    "EQUTAS",
+    "UJJIVN"
+  ],
+  "skip": "(txn|transaction|upi|imps|neft|rtgs|transfer|payment)\\.? limit|limit (has been |is |will be )?(increased|upgraded|changed|set|enhanced|reduced)|limit can be|will be upgraded|welcome to (the )?[a-z ]{0,25}(app|banking)|will be deducted|to be debited|pre-?debit|maintain (sufficient |required )?bal(ance)?|mandate (is |has been )?(successfully )?(created|registered|set ?up|activated)|(created|registered|set up) (a |an |the )?(upi[- ]?|e-?|auto ?pay )?mandate|standing instruction (is |has been )?(set|registered|created)|mandate.{0,60}(revoked|cancel+ed|paused|deleted)|(revoked|cancel+ed|paused|deleted).{0,30}mandate|presented for clear(ance|ing)|sent for clear(ance|ing)|\\bunder clearing\\b|positive pay|refund (of (rs|inr|₹)\\.? ?[0-9,.]+ )?(is |has been )?initiated|initiated (a |the |your )?refund",
+  "merchants": [
+    [
+      "\\b(sms|alert|atm|min(imum)?\\.? ?bal(ance)?|non[- ]?maint\\w*|annual|amc|service|processing|penal\\w*|late payment|bounce|ecs|nach|che?q(ue)?|debit card|card|mark-?up|cross[- ]currency|forex|foreign (currency|exchange))\\b.{0,25}\\b(charges?|fees?)\\b|\\bpenalty\\b|\\bmark-?up\\b",
+      "percent",
+      "expense",
+      "bank charge"
+    ],
+    [
+      "\\btds\\b|tax deducted",
+      "tax",
+      "expense"
+    ],
+    [
+      "\\bppf\\b|\\bssy\\b|sukanya|\\bnps\\b|\\bepf\\b",
+      "bank",
+      "savings",
+      "ppf|sukanya|nps|epf"
+    ],
+    [
+      "\\bfd\\b|fixed deposit|term deposit|\\brd\\b|recurring deposit",
+      "bank",
+      "savings",
+      "\\bfd\\b|fixed|\\brd\\b|recurring dep|deposit"
+    ],
+    [
+      "\\bgst\\b|income tax|\\btds\\b|advance tax|challan|\\bcpin\\b|tax payment|municipal|property tax|house tax|\\bbbmp\\b|\\bghmc\\b|\\bmcgm\\b|\\bpmc\\b|nagar (nigam|palika)|panchayat",
+      "tax",
+      "expense"
+    ],
+    [
+      "anthropic|openai|chatgpt|claude\\.ai|perplexity|midjourney|gemini|copilot|cursor",
+      "sparkle",
+      "expense"
+    ],
+    [
+      "zomato|swiggy|eatsure|domino|pizza|kfc|mcdonald|burger|restaurant|cafe|biryani|haldiram|ice ?cream|creamery|saravana bhavan|adyar ananda|\\ba2b\\b|sangeetha veg|bikanervala|barbe?que nation|behrouz|faasos|box8|wow momo|subway|taco bell|paradise biryani|meghana|truffles|rameshwaram|vasudev adiga|udupi|sagar ratna|haldiram|theobroma|\\bmtr\\b|bombay brasserie",
+      "food",
+      "expense"
+    ],
+    [
+      "starbucks|chaayos|third wave|blue tokai|\\bccd\\b|cafe coffee|chai ?point|tea ?trails|chai ?kings",
+      "cup",
+      "expense"
+    ],
+    [
+      "bigbasket|blinkit|zepto|instamart|dmart|more retail|reliance fresh|jiomart|grofers|spencer|nature.?s basket|kirana|supermarket|amazon ?fresh|flipkart ?minutes|ratnadeep|star bazaa?r|smart bazaa?r|big bazaa?r|vishal mega mart|easyday|lulu|nilgiris|heritage fresh|\\bspar\\b|metro cash|vijetha|swiggy instamart|bb ?now|kpn fresh",
+      "basket",
+      "expense"
+    ],
+    [
+      "milk|dairy|aavin|nandini|amul|country delight|milkbasket",
+      "milk",
+      "expense"
+    ],
+    [
+      "bakery|bakers|iyengar",
+      "bread",
+      "expense"
+    ],
+    [
+      "amazon|flipkart|myntra|ajio|meesho|nykaa|tata ?cliq|snapdeal|decathlon|ikea",
+      "bag",
+      "expense"
+    ],
+    [
+      "uber|\\bola\\b|rapido|namma yatri|blusmart|meru|auto rickshaw|\\bcab\\b|taxi|metro rail|namma metro|\\bbmrcl\\b|\\bdmrc\\b|\\bmmrcl?\\b|metro card|bmtc|best bus|\\bksrtc\\b|\\btsrtc\\b|\\bmsrtc\\b|\\bapsrtc\\b|\\bgsrtc\\b|\\bupsrtc\\b|quick ?ride|yulu",
+      "car",
+      "expense"
+    ],
+    [
+      "petrol|fuel|hpcl|iocl|indian oil|bpcl|bharat petroleum|shell|nayara|hp pay|filling station|fuel station|petrol (bunk|pump)|\\bbunk\\b|petroleum|fuels\\b|diesel|\\bcng\\b|jio-?bp",
+      "fuel",
+      "expense"
+    ],
+    [
+      "irctc|makemytrip|goibibo|cleartrip|yatra|indigo|air india|vistara|akasa|spicejet|redbus|abhibus|\\boyo\\b|booking\\.com|agoda|airbnb|resort|\\blodge\\b|residency|guest ?house|home ?stay|hostel|\\binn\\b|treebo|fabhotels|zostel|ixigo|confirmtkt|easemytrip|tours?\\b|travels\\b",
+      "plane",
+      "expense"
+    ],
+    [
+      "netflix|spotify|hotstar|jiocinema|prime video|youtube|apple\\.com|google play|sonyliv|zee5|tata ?play|tata ?sky|dish ?tv|sun direct|\\bd2h\\b|airtel digital|cable (tv|network|operator)|\\bdth\\b|amazon prime|disney|\\baha\\b|sun nxt",
+      "film",
+      "expense"
+    ],
+    [
+      "bookmyshow|pvr|inox|cinepolis|district|cinemas?\\b|theatres?\\b|talkies|multiplex|wonderla|imagica|smaaash|timezone|bowling|amusement|water ?park|paytm insider|\\bzoo\\b|museum",
+      "ticket",
+      "expense"
+    ],
+    [
+      "airtel|\\bjio\\b|vodafone|vi prepaid|bsnl|recharge|prepaid|postpaid|mobile recharge",
+      "phone",
+      "expense"
+    ],
+    [
+      "act fibernet|hathway|excitel|broadband|fiber|fibre|wifi",
+      "wifi",
+      "expense"
+    ],
+    [
+      "electricity|bescom|tneb|tangedco|msedcl|mseb|bses|tata power|adani electricity|kseb|cesc|torrent power|apspdcl|tsspdcl",
+      "bulb",
+      "expense"
+    ],
+    [
+      "indane|bharat ?gas|hp gas|\\blpg\\b|gas cylinder|mahanagar gas|\\bigl\\b",
+      "flame",
+      "expense"
+    ],
+    [
+      "water board|bwssb|cmwssb|water bill|jal board",
+      "drop",
+      "expense"
+    ],
+    [
+      "pharmeasy|1mg|netmeds|medplus|pharmacy|chemist|wellness forever|frank ross|guardian pharm|tata ?1mg|medicals?|aushadh|dawa ?khana",
+      "medical",
+      "expense",
+      "medicin|pharma|chemist"
+    ],
+    [
+      "apollo|hospital|clinic|diagnostic|\\blab\\b|practo|manipal hosp|fortis|narayana health|\\baster\\b|max health|medanta|thyrocare|lal ?path|metropolis|healthians|\\bcipla\\b|nursing home|diagnostics?|scans?\\b|dental|dentist|ayurved|homeo|physio|health ?care",
+      "medical",
+      "expense",
+      "medical|hospital|doctor|health"
+    ],
+    [
+      "\\blic\\b|insurance|policybazaar|acko|hdfc ergo|icici lombard|star health|max life|tata aia|general insurance|life insurance|assurance|bajaj allianz|sbi life|hdfc life|icici pru|new india|united india|oriental insurance|national insurance|care health|niva bupa|go ?digit|aditya birla health|reliance general",
+      "shield",
+      "expense"
+    ],
+    [
+      "school|tuition|college|university|byju|unacademy|vedantu|coursera|udemy|academy|institute|coaching|tuitions?\\b|vidyalaya|vidya mandir|pathshala|public school|convent|kendriya|physics ?wallah|allen (career|kota)|aakash|fiitjee|toppr|whitehat|\\bclasses\\b",
+      "book",
+      "expense"
+    ],
+    [
+      "urban ?company|salon|parlour|naturals|lakme|barber|saloon|unisex|beauty|\\bspa\\b|\\bhair|grooming|\\bnails?\\b|green trends|toni (and|&) guy|jawed habib|bodycraft|enrich",
+      "scissors",
+      "expense"
+    ],
+    [
+      "cult\\.?fit|gym|fitness|yoga|zumba|crossfit|sports club|swimming|fitness first|gold.?s gym|anytime fitness",
+      "dumbbell",
+      "expense"
+    ],
+    [
+      "temple|donation|charity|giveindia|ketto|milaap|devasthan|mandir|gurudwara|masjid|dargah|church|\\bmutt\\b|tirumala|\\bttd\\b|shirdi|iskcon|isckon|hundi|\\bseva\\b|pooja|puja|archana|charitable",
+      "heart",
+      "expense"
+    ],
+    [
+      "fastag|toll|parking|park\\+|parkplus|car park",
+      "parking",
+      "expense"
+    ],
+    [
+      "\\brent\\b|nobroker|housing\\.com|paying guest|co-?living|stanza|zolo|colive|house rent",
+      "home",
+      "expense"
+    ],
+    [
+      "maintenance|society|mygate|nobrokerhood|apartment",
+      "building",
+      "expense"
+    ],
+    [
+      "groww|zerodha|upstox|kuvera|coin by|paytm money|mutual fund|bse star|\\bnse\\b|\\bsip\\b|\\bcams\\b|kfintech|\\bipo\\b",
+      "trend",
+      "savings"
+    ],
+    [
+      "salary|sal cr|payroll|\\bsal\\b",
+      "briefcase",
+      "income"
+    ],
+    [
+      "interest|int\\.? cr|int pd",
+      "money",
+      "income"
+    ],
+    [
+      "dividend|div cr|\\bdiv\\b",
+      "trend",
+      "income"
+    ],
+    [
+      "refund|reversal|reversed|cashback|cash back",
+      "back",
+      "income"
+    ],
+    [
+      "tea (stall|shop|point)|\\btea\\b|coffee|\\bchai\\b|\\bcafe",
+      "cup",
+      "expense",
+      "tea|coffee|cafe"
+    ],
+    [
+      "\\bhotel|restaurant|bhavan|bhawan|bhojan|bhojanalaya|dhaba|\\bmess\\b|canteen|tiff(in|en)|darshini|military hotel|upahar|khanaval|biryani|kitchen|eatery|\\bgrill|\\bfoods?\\b|sweets|mithai|\\bchaat|juice|\\bdosa|\\bidli|pav bhaji|\\bmeals\\b|caterers?|\\bbar\\b|\\bpub\\b|brewery|\\bbakes?\\b|bakery|bakers|cake|tea (stall|shop|point)|\\btea\\b|coffee|\\bchai\\b|\\bcafe",
+      "food",
+      "expense",
+      "\\beat|food|dining|restaurant"
+    ],
+    [
+      "medical|pharma|chemist|druggist|drug house",
+      "medical",
+      "expense",
+      "medicin|pharma|chemist"
+    ],
+    [
+      "hospital|clinic|\\blab\\b|optical|eye (care|hospital)",
+      "medical",
+      "expense",
+      "medical|hospital|doctor|health"
+    ],
+    [
+      "two ?wheeler|\\bbikes?\\b|scooters?|motorcycles?|royal enfield|hero moto|tvs motor",
+      "tool",
+      "expense",
+      "bike|two.?wheeler|scoot"
+    ],
+    [
+      "garage|auto ?works|automobiles?|\\bmotors\\b|\\btyres?\\b|puncture|car wash|service centre|spares",
+      "tool",
+      "expense",
+      "\\bcars?\\b|vehicle|upkeep|repair"
+    ],
+    [
+      "textiles?|\\bsilks?\\b|sarees?|garments?|fashions?|tailor|boutique|readymades?|hosiery|apparels?|vastra|kapda|\\bcloth|footwear|\\bshoes?\\b|pothys|nalli|max fashion|pantaloons|westside|zudio|lifestyle|\\btrends\\b|fabindia|manyavar|\\bbiba\\b|allen solly|peter england|van heusen|levi'?s|\\bh&m\\b|\\bzara\\b|uniqlo|\\bbata\\b|metro shoes|mochi|khadims|puma|adidas|nike|skechers",
+      "shirt",
+      "expense",
+      "cloth|apparel|dress"
+    ],
+    [
+      "laundr|dry ?clean|ironing|\\bdhobi\\b",
+      "shirt",
+      "expense",
+      "laundr|dry ?clean|ironing"
+    ],
+    [
+      "jewell?ers?|jewell?ery|tanishq|malabar gold|joyalukkas|bhima|caratlane|kalyan jewel",
+      "coin",
+      "expense",
+      "jewel|^gold(?!.*(chit|loan))"
+    ],
+    [
+      "book ?(store|house|depot|centre|palace)|\\bbooks\\b|stationery|stationers|xerox|photocopy|crossword|sapna book|higginbotham",
+      "book",
+      "expense",
+      "book|stationery"
+    ],
+    [
+      "\\btoys?\\b|hamleys|firstcry|\\bkids\\b|baby ?(shop|store)",
+      "kid",
+      "expense"
+    ],
+    [
+      "pet ?(shop|store|clinic|care)|veterinary|\\bvet\\b|supertails|heads up for tails",
+      "paw",
+      "expense"
+    ],
+    [
+      "furniture|furnishing|interiors?|decor|home centre|pepperfry|urban ?ladder|hardware|sanitary|paints?\\b|electricals?\\b|appliances",
+      "sofa",
+      "expense"
+    ],
+    [
+      "electronics|croma|reliance digital|vijay sales|poorvika|sangeetha mobiles|lot mobiles|computers?\\b|\\bmobiles\\b|fancy|gift ?(shop|store|centre)|gifts\\b|novelty",
+      "bag",
+      "expense",
+      "shop"
+    ],
+    [
+      "flowers?|florist|\\bnursery\\b|\\bplants?\\b",
+      "heart",
+      "expense",
+      "flower|pooja|puja"
+    ],
+    [
+      "\\bdairy|\\bmilk|doodh|\\bcurd|paneer",
+      "milk",
+      "expense"
+    ],
+    [
+      "\\bmeat|chicken|mutton|\\bfish\\b|seafood|\\beggs?\\b|licious|fresh ?to ?home|tender ?cuts|meatigo",
+      "basket",
+      "expense",
+      "non.?veg|meat|chicken|mutton|fish"
+    ],
+    [
+      "vegetables?|veggies|sabzi|sabji|tarkari|fruits?\\b",
+      "basket",
+      "expense",
+      "^(?!non).*\\bveg|fruit"
+    ],
+    [
+      "general stores?|provisions?|kirana|super ?market|hyper ?market|super ?mart|\\bmart\\b|departmental|department store|bazaa?r|\\bstores?\\b",
+      "basket",
+      "expense",
+      "grocer"
+    ]
+  ]
+}

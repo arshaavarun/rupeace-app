@@ -1,0 +1,14 @@
+{
+  "code": 43,
+  "name": "2.7.3",
+  "url": "RuPeace.apk",
+  "size": 9031193,
+  "sha256": "f38a5763e75a90c08145add082938371c486e1a6a0ccb0762154e212192f2dcd",
+  "notes": [
+    "Notifications ask if a payment settles a shared event",
+    "Unpaid dues stay in Due after the month ends",
+    "Recurring shows the right pictures",
+    "Loan and notification fixes",
+    "Send your app log to Support in one tap"
+  ]
+}

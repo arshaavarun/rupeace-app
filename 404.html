@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0xIm5B5QedS8t4o1JfuGTnHixGEEtstDeMs54fO/uMk=' 'sha256-wWIZkIgijr04BDUINIKVmo0PhW4Kq5xlIdiJzmvqOOU=' 'sha256-cCpC8udmKEbIKOTV3X93E5GtBQx/ZogrZMzoEW5r7PE=' 'sha256-6HPlxNHjWHi2+sshj7/ssBsO8oL4wqGJ89uontWSKvI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://script.google.com https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; worker-src 'self'; frame-src 'none'; child-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>RuPeace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="script" href="demo-seal.js?v=f63912843a">
+<link rel="preload" as="script" href="core.js?v=566c4b1598">
+<link rel="preload" as="script" href="core-icons.js?v=8d6967e622">
+<link rel="preload" as="script" href="cat-pics.js?v=6d6971c703">
+<link rel="preload" as="script" href="core-places.js?v=924a337567">
+<link rel="preload" as="script" href="core-motion.js?v=7536735dca">
+<link rel="preload" as="script" href="core-keypad.js?v=62dbf39e5c">
+<link rel="preload" as="script" href="core-away.js?v=83967f9184">
+<link rel="preload" as="script" href="features.js?v=82f823c37b">
+<link rel="preload" as="script" href="gold.js?v=1fbc43fe44">
+<link rel="preload" as="script" href="gold-look.js?v=7442442269">
+<link rel="preload" as="script" href="gold-locks.js?v=429e4268d3">
+<link rel="preload" as="script" href="applog.js?v=538605fad6">
+<link rel="preload" as="script" href="ptr.js?v=e1821906cf">
+<link rel="preload" as="script" href="qr.js?v=340b1acc88">
+<link rel="preload" as="script" href="share.js?v=b80e799f01">
+<link rel="preload" as="script" href="family-code.js?v=2efd388419">
+<link rel="preload" as="script" href="cardlooks.js?v=45d933c360">
+<link rel="preload" as="script" href="charts.js?v=955c9a18b0">
+<link rel="preload" as="script" href="loan-chart.js?v=0e8d268770">
+<link rel="preload" as="script" href="datepicker.js?v=18e66eb7f3">
+<link rel="preload" as="script" href="phone-source.js?v=1779b86c3e">
+<link rel="preload" as="script" href="logo-fill.js?v=ae8315c152">
+<link rel="preload" as="script" href="phone.js?v=134feada28">
+<link rel="preload" as="script" href="phone-cattop.js?v=dde028283c">
+<link rel="preload" as="script" href="phone-tags.js?v=53cf07dc76">
+<link rel="preload" as="script" href="phone-scene.js?v=5fd24aaaa8">
+<link rel="preload" as="script" href="phone-scales.js?v=2574d70f31">
+<link rel="preload" as="script" href="phone-lighthouse.js?v=5c1005abf6">
+<link rel="preload" as="script" href="phone-piggy.js?v=3c98be4d41">
+<link rel="preload" as="script" href="phone-coaster.js?v=9360cfa83c">
+<link rel="preload" as="script" href="phone-run-art.js?v=5385273e76">
+<link rel="preload" as="script" href="phone-run.js?v=89f733a587">
+<link rel="preload" as="script" href="phone-empty.js?v=bfc1ddc494">
+<link rel="preload" as="script" href="phone-event-art.js?v=b1b1fa362c">
+<link rel="preload" as="script" href="phone-event-end.js?v=ad49993f8f">
+<link rel="preload" as="script" href="phone-event-card.js?v=6c2df839f9">
+<link rel="preload" as="script" href="phone-train.js?v=6e782472ea">
+<link rel="preload" as="script" href="phone-rec-form.js?v=d92554ae62">
+<link rel="preload" as="script" href="phone-rounds.js?v=47e5f8b010">
+<link rel="preload" as="script" href="phone-loan-form.js?v=c94e2f3b29">
+<link rel="preload" as="script" href="phone-ring-forms.js?v=8960ce847e">
+<link rel="preload" as="script" href="phone-rec-line.js?v=84639751da">
+<link rel="preload" as="script" href="phone-ahead.js?v=dd31ad1c60">
+<link rel="preload" as="script" href="phone-spray.js?v=c08eac8ceb">
+<link rel="preload" as="script" href="phone-month.js?v=7befa44111">
+<link rel="preload" as="script" href="phone-home.js?v=12e6618061">
+<link rel="preload" as="script" href="phone-activity.js?v=73b78df5ee">
+<link rel="preload" as="script" href="phone-trips.js?v=e576c000f5">
+<link rel="preload" as="script" href="phone-add.js?v=fa5ae5429b">
+<link rel="preload" as="script" href="event-back.js?v=eabc538354">
+<link rel="preload" as="script" href="phone-settings.js?v=d96b32e886">
+<link rel="preload" as="script" href="phone-acct-close.js?v=aef9db09b0">
+<link rel="preload" as="script" href="phone-budgets.js?v=f203763ca3">
+<link rel="preload" as="script" href="phone-split.js?v=866700d70a">
+<link rel="preload" as="script" href="phone-support.js?v=7913dd4ea7">
+<link rel="preload" as="script" href="gold-plan.js?v=3890979d2a">
+<link rel="preload" as="script" href="gold-give.js?v=31375f50e2">
+<link rel="preload" as="script" href="phone-family.js?v=7637fadd38">
+<link rel="preload" as="script" href="phone-ahead-setup.js?v=8a2f3dc513">
+<link rel="preload" as="script" href="phone-place.js?v=43171790bb">
+<link rel="preload" as="script" href="phone-savings-out.js?v=2eb0b9d2c8">
+<link rel="preload" as="script" href="loan-pay.js?v=ee0a7f1a30">
+<link rel="preload" as="script" href="loan-lock.js?v=0ee38213f1">
+<link rel="preload" as="script" href="loan-bomb.js?v=22751555ca">
+<link rel="preload" as="script" href="bomb-event.js?v=2cc60fbb9a">
+<link rel="preload" as="script" href="phone-loan-close.js?v=776ddd6c78">
+<link rel="preload" as="script" href="phone-backup.js?v=f1c971465a">
+<link rel="preload" as="script" href="phone-setup.js?v=0e77fef81d">
+<link rel="preload" as="script" href="phone-worth.js?v=5531d69cda">
+<link rel="preload" as="script" href="card-stmt.js?v=ae5a2865c9">
+<link rel="preload" as="script" href="phone-weigh.js?v=1e5c4baeb0">
+<link rel="preload" as="script" href="phone-close.js?v=7ad564fd13">
+<link rel="preload" as="script" href="phone-notify.js?v=cc7e49b49e">
+<link rel="preload" as="script" href="phone-events.js?v=b921afd6c7">
+<link rel="preload" as="script" href="sms-event.js?v=7e54a5819f">
+<link rel="preload" as="script" href="phone-sms.js?v=43f9b5e10a">
+<link rel="preload" as="script" href="phone-sms-open.js?v=e772ae8939">
+<link rel="preload" as="script" href="phone-sms-wallets.js?v=fce3f3b21f">
+<link rel="preload" as="script" href="phone-sms-queue.js?v=eef178c28b">
+<link rel="preload" as="script" href="phone-sms-review.js?v=b4ba55964a">
+<link rel="preload" as="script" href="phone-sms-home.js?v=227555172a">
+<link rel="preload" as="script" href="phone-guide.js?v=e3ffaedf5a">
+<link rel="preload" as="script" href="phone-news.js?v=fadd81d8f3">
+<link rel="preload" as="script" href="phone-update.js?v=fab747cfd8">
+<link rel="preload" as="script" href="engine.js?v=6b429e73f6">
+<link rel="preload" as="script" href="drive-lock.js?v=d0675f9d54">
+<link rel="preload" as="script" href="drive.js?v=b757e15309">
+<link rel="preload" as="script" href="demo-data.js?v=7ec41baf35">
+<link rel="preload" as="script" href="demo.js?v=60f801b2c6">
+<link rel="preload" as="script" href="bridge.js?v=94ffa8c2fb">
+<link rel="preload" as="script" href="bridge-copy.js?v=33b8e7a1c5">
+<link rel="preload" as="script" href="bridge-pin.js?v=b566ff5223">
+<link rel="preload" as="script" href="bridge-hero.js?v=83de4ec75b">
+<link rel="preload" as="script" href="bridge-gold.js?v=a44c1ee7b7">
+<link rel="preload" as="script" href="bridge-lock.js?v=efe7b967eb">
+<link rel="preload" as="script" href="bridge-family.js?v=5841971465">
+<link rel="preload" as="script" href="bridge-datalock.js?v=7decc8ef19">
+<link rel="preload" as="script" href="bridge-signin.js?v=67c9f1a972">
+<link rel="preload" as="script" href="bridge-store.js?v=b503c83c63">
+<link rel="preload" as="script" href="bridge-demo.js?v=686492349a">
+<link rel="preload" as="script" href="sync-ui.js?v=c6e6499116">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="app.css?v=4dd0846be4">
+<meta name="theme-color" content="#0e1012">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<!-- RuPeace opening screen. google/web_build.py puts this right after <body>, so it shows the moment the page starts;
+     google/client/bridge.js fades it out once every main screen's data is loaded (one trip to Google).
+     With Gold the unlock screen is the same picture (bridge-gold.js draws a copy of it), so the two look like one.
+     Fixed dark colours (not the theme tokens) so there is no light/dark flash before the app's styles decide. -->
+<style>
+.rpsp{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;
+  background:#0e1012;
+  color:#eef2f2;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:opacity .32s ease,visibility .32s;}
+.rpsp.teal{background:radial-gradient(120% 60% at 100% 0%,#0f2e30 0%,transparent 60%),radial-gradient(90% 50% at 0% 100%,#0d2426 0%,transparent 60%),#0e1012}
+.rpsp .rs-all{display:flex;flex-direction:column;align-items:center;gap:18px}
+.rpsp.out{opacity:0;visibility:hidden}
+.rpsp.out *{animation-play-state:paused!important}  /* hidden: its animations stop, so the phone is not redrawing it all the time */
+.rpsp .rs-orbit{position:relative;width:132px;height:132px;display:grid;place-items:center}
+.rpsp .rs-ring{position:absolute;inset:0;border-radius:50%;padding:2px;
+  background:conic-gradient(from 0deg,transparent 0 55%,#0d9488 72%,#0e7490 86%,transparent 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  animation:rs-spin 1.4s linear infinite}
+.rpsp .rs-coin{position:absolute;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#ffe08a,#e2a93b);box-shadow:0 0 12px rgba(255,214,102,.7);
+  top:50%;left:50%;margin:-6px;animation:rs-orbit 2.8s linear infinite}
+.rpsp .rs-coin.c2{animation-delay:-1.4s;opacity:.75;transform-origin:center}
+.rpsp .rs-logo{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;font-size:44px;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,#0b7a71 0%,#0d9488 55%,#0e7490 100%);box-shadow:0 18px 40px -16px rgba(135,82,196,.75);
+  animation:rs-float 2.4s ease-in-out infinite}
+.rpsp .rs-logo span{display:inline-block;animation:rs-flip 2.4s ease-in-out infinite}
+.rpsp .rs-name{font-size:26px;font-weight:800;letter-spacing:-.01em;animation:rs-up .6s ease-out both .1s}
+.rpsp .rs-tag{font-size:13.5px;color:#a3a2c2;margin-top:-10px;min-height:18px;animation:rs-up .6s ease-out both .25s}
+.rpsp .rs-bar{width:140px;height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.rpsp .rs-bar i{display:block;width:40%;height:100%;border-radius:4px;background:linear-gradient(90deg,#0f9488,#0e7490);animation:rs-load 1.1s ease-in-out infinite}
+@keyframes rs-spin{to{transform:rotate(360deg)}}
+@keyframes rs-orbit{from{transform:rotate(0deg) translateX(62px) rotate(0deg)}to{transform:rotate(360deg) translateX(62px) rotate(-360deg)}}
+@keyframes rs-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes rs-flip{0%,70%,100%{transform:rotateY(0)}85%{transform:rotateY(180deg)}}
+@keyframes rs-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rs-load{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+/* a Gold family's own opening screen (O1 · The coin); core/gold.js keeps rp.goldlook on this phone. Always dark.
+   The page starts plain dark, as Android's own start (#0e1012); the small script then says gold or teal, so neither flashes before the other */
+.rpsp.gold .rs-all{gap:0}
+.rpsp.gold{background:radial-gradient(70% 45% at 50% 42%,rgba(232,186,72,.16),transparent 70%),radial-gradient(120% 60% at 100% 0%,#1d1810 0%,transparent 60%),#0b0b0a}
+.rpsp .rs-gold,.rpsp.gold .rs-orbit{display:none}
+.rpsp.gold .rs-gold{display:grid;place-items:center;position:relative;width:104px;height:104px;margin-bottom:30px}
+.rpsp.gold .rs-gold i{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);width:520px;height:520px;border:1px solid rgba(246,215,122,.10)}
+.rpsp.gold .rs-gold i+i{width:380px;height:380px;border-color:rgba(246,215,122,.14)}
+.rpsp.gold .rs-gold i+i+i{width:250px;height:250px;border-color:rgba(246,215,122,.18)}
+.rpsp .rs-3d{position:relative;width:104px;height:104px;perspective:500px}
+.rpsp .rs-3d:before{content:"";position:absolute;inset:-45%;border-radius:50%;background:radial-gradient(circle,rgba(246,215,122,.42) 0%,rgba(232,186,72,.22) 38%,transparent 68%)}
+.rpsp .rs-3d>span{position:absolute;inset:0;transform-style:preserve-3d;animation:rs-turn 4s linear infinite}
+.rpsp .rs-3d span span{position:absolute;inset:0;border-radius:50%;background:linear-gradient(180deg,#a87a22,#e2b552 50%,#94691a)}
+.rpsp .rs-3d b{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;font:900 52px/1 system-ui;color:#5a3d06;text-shadow:0 1px 0 rgba(255,246,200,.8);
+  background:radial-gradient(circle at 32% 28%,#fff6cf 0%,#f3d276 28%,#c8942c 62%,#8a6215 100%);transform:translateZ(4px)}
+.rpsp .rs-3d b+b{transform:rotateY(180deg) translateZ(4px)}
+.rpsp .rs-g{display:none}
+.rpsp.gold .rs-name{font-size:30px;line-height:1;color:#f3ecd8;position:relative}
+.rpsp.gold .rs-g{display:block;margin-top:8px;font:900 13px/1 system-ui;letter-spacing:.42em;padding-left:.42em;background:linear-gradient(100deg,#f7e3a0 0%,#fff8dc 30%,#e8bd52 55%,#fbe7a6 80%,#d6a640 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rpsp.gold .rs-tag{color:#b9ae8f;margin:10px 0 22px;position:relative}
+.rpsp.gold .rs-bar i{background:linear-gradient(90deg,#9a6a1c,#f6dc8a,#c9922c)}
+@keyframes rs-turn{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.rpsp *{animation:none!important}}
+</style>
+<div id="rpSplash" class="rpsp" role="status" aria-live="polite" aria-label="Opening RuPeace">
+<script>(function(){var g=false;try{g=localStorage.getItem('rp.goldlook')==='1'}catch(e){}document.getElementById('rpSplash').classList.add(g?'gold':'teal')})()</script>
+<div class="rs-all">
+<div class="rs-gold" aria-hidden="true"><i></i><i></i><i></i><div class="rs-3d"><span><span style="transform:translateZ(-4px)"></span><span style="transform:translateZ(-3px)"></span><span style="transform:translateZ(-2px)"></span><span style="transform:translateZ(-1px)"></span><span></span><span style="transform:translateZ(1px)"></span><span style="transform:translateZ(2px)"></span><span style="transform:translateZ(3px)"></span><b>₹</b><b>₹</b></span></div></div>
+<div class="rs-orbit"><div class="rs-ring"></div><div class="rs-coin"></div><div class="rs-coin c2"></div><div class="rs-logo"><span>₹</span></div></div>
+<div class="rs-name">RuPeace</div>
+<div class="rs-g">GOLD</div>
+<div class="rs-tag" data-tag>Getting your month ready…</div>
+<div class="rs-bar"><i></i></div>
+</div>
+</div>
+
+<div class="shell phone-shell" id="shell">
+  <main id="main" aria-live="polite"><div class="empty">Loading…</div></main>
+  <nav class="bnav" aria-label="Sections">
+    <a href="#/home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>Home</span></a>
+    <a href="#/ledger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Activity</span></a>
+    <button type="button" class="bnav-add" data-bnav-add aria-label="Add" title="Add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <a href="#/worth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v17M7 21h10M4 8h16M7 8l-3 7a3 3 0 0 0 6 0zM17 8l-3 7a3 3 0 0 0 6 0z"/></svg><span>Worth</span></a>
+    <a role="button" tabindex="0" data-ahead data-tab="ahead" aria-label="Ahead: loans, savings and planned expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7"/><path d="M14 8h6v6"/></svg><span>Ahead</span></a>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="demo-seal.js?v=f63912843a"></script>
+<script src="core.js?v=566c4b1598"></script>
+<script src="core-icons.js?v=8d6967e622"></script>
+<script src="cat-pics.js?v=6d6971c703"></script>
+<script src="core-places.js?v=924a337567"></script>
+<script src="core-motion.js?v=7536735dca"></script>
+<script src="core-keypad.js?v=62dbf39e5c"></script>
+<script src="core-away.js?v=83967f9184"></script>
+<script src="features.js?v=82f823c37b"></script>
+<script src="gold.js?v=1fbc43fe44"></script>
+<script src="gold-look.js?v=7442442269"></script>
+<script src="gold-locks.js?v=429e4268d3"></script>
+<script src="applog.js?v=538605fad6"></script>
+<script src="ptr.js?v=e1821906cf"></script>
+<script src="qr.js?v=340b1acc88"></script>
+<script src="share.js?v=b80e799f01"></script>
+<script src="family-code.js?v=2efd388419"></script>
+<script src="cardlooks.js?v=45d933c360"></script>
+<script src="charts.js?v=955c9a18b0"></script>
+<script src="loan-chart.js?v=0e8d268770"></script>
+<script src="datepicker.js?v=18e66eb7f3"></script>
+<script src="phone-source.js?v=1779b86c3e"></script>
+<script src="logo-fill.js?v=ae8315c152"></script>
+<script src="phone.js?v=134feada28"></script>
+<script src="phone-cattop.js?v=dde028283c"></script>
+<script src="phone-tags.js?v=53cf07dc76"></script>
+<script src="phone-scene.js?v=5fd24aaaa8"></script>
+<script src="phone-scales.js?v=2574d70f31"></script>
+<script src="phone-lighthouse.js?v=5c1005abf6"></script>
+<script src="phone-piggy.js?v=3c98be4d41"></script>
+<script src="phone-coaster.js?v=9360cfa83c"></script>
+<script src="phone-run-art.js?v=5385273e76"></script>
+<script src="phone-run.js?v=89f733a587"></script>
+<script src="phone-empty.js?v=bfc1ddc494"></script>
+<script src="phone-event-art.js?v=b1b1fa362c"></script>
+<script src="phone-event-end.js?v=ad49993f8f"></script>
+<script src="phone-event-card.js?v=6c2df839f9"></script>
+<script src="phone-train.js?v=6e782472ea"></script>
+<script src="phone-rec-form.js?v=d92554ae62"></script>
+<script src="phone-rounds.js?v=47e5f8b010"></script>
+<script src="phone-loan-form.js?v=c94e2f3b29"></script>
+<script src="phone-ring-forms.js?v=8960ce847e"></script>
+<script src="phone-rec-line.js?v=84639751da"></script>
+<script src="phone-ahead.js?v=dd31ad1c60"></script>
+<script src="phone-spray.js?v=c08eac8ceb"></script>
+<script src="phone-month.js?v=7befa44111"></script>
+<script src="phone-home.js?v=12e6618061"></script>
+<script src="phone-activity.js?v=73b78df5ee"></script>
+<script src="phone-trips.js?v=e576c000f5"></script>
+<script src="phone-add.js?v=fa5ae5429b"></script>
+<script src="event-back.js?v=eabc538354"></script>
+<script src="phone-settings.js?v=d96b32e886"></script>
+<script src="phone-acct-close.js?v=aef9db09b0"></script>
+<script src="phone-budgets.js?v=f203763ca3"></script>
+<script src="phone-split.js?v=866700d70a"></script>
+<script src="phone-support.js?v=7913dd4ea7"></script>
+<script src="gold-plan.js?v=3890979d2a"></script>
+<script src="gold-give.js?v=31375f50e2"></script>
+<script src="phone-family.js?v=7637fadd38"></script>
+<script src="phone-ahead-setup.js?v=8a2f3dc513"></script>
+<script src="phone-place.js?v=43171790bb"></script>
+<script src="phone-savings-out.js?v=2eb0b9d2c8"></script>
+<script src="loan-pay.js?v=ee0a7f1a30"></script>
+<script src="loan-lock.js?v=0ee38213f1"></script>
+<script src="loan-bomb.js?v=22751555ca"></script>
+<script src="bomb-event.js?v=2cc60fbb9a"></script>
+<script src="phone-loan-close.js?v=776ddd6c78"></script>
+<script src="phone-backup.js?v=f1c971465a"></script>
+<script src="phone-setup.js?v=0e77fef81d"></script>
+<script src="phone-worth.js?v=5531d69cda"></script>
+<script src="card-stmt.js?v=ae5a2865c9"></script>
+<script src="phone-weigh.js?v=1e5c4baeb0"></script>
+<script src="phone-close.js?v=7ad564fd13"></script>
+<script src="phone-notify.js?v=cc7e49b49e"></script>
+<script src="phone-events.js?v=b921afd6c7"></script>
+<script src="sms-event.js?v=7e54a5819f"></script>
+<script src="phone-sms.js?v=43f9b5e10a"></script>
+<script src="phone-sms-open.js?v=e772ae8939"></script>
+<script src="phone-sms-wallets.js?v=fce3f3b21f"></script>
+<script src="phone-sms-queue.js?v=eef178c28b"></script>
+<script src="phone-sms-review.js?v=b4ba55964a"></script>
+<script src="phone-sms-home.js?v=227555172a"></script>
+<script src="phone-guide.js?v=e3ffaedf5a"></script>
+<script src="phone-news.js?v=fadd81d8f3"></script>
+<script src="phone-update.js?v=fab747cfd8"></script>
+<script>window.RUPEACE_API = "https://script.google.com/macros/s/AKfycbx9nt2C6yl8dXMZWplE3fHRix6V0ZKTkyilfGMfOVnIwa1T1hQShxX-mYQrnzDkFnJLbw/exec";</script>
+<script src="engine.js?v=6b429e73f6"></script>
+<script src="drive-lock.js?v=d0675f9d54"></script>
+<script src="drive.js?v=b757e15309"></script>
+<script src="demo-data.js?v=7ec41baf35"></script>
+<script src="demo.js?v=60f801b2c6"></script>
+<script src="bridge.js?v=94ffa8c2fb"></script>
+<script src="bridge-copy.js?v=33b8e7a1c5"></script>
+<script src="bridge-pin.js?v=b566ff5223"></script>
+<script src="bridge-hero.js?v=83de4ec75b"></script>
+<script src="bridge-gold.js?v=a44c1ee7b7"></script>
+<script src="bridge-lock.js?v=efe7b967eb"></script>
+<script src="bridge-family.js?v=5841971465"></script>
+<script src="bridge-datalock.js?v=7decc8ef19"></script>
+<script src="bridge-signin.js?v=67c9f1a972"></script>
+<script src="bridge-store.js?v=b503c83c63"></script>
+<script src="bridge-demo.js?v=686492349a"></script>
+<script src="sync-ui.js?v=c6e6499116"></script>
+<script>App.boot();</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});</script>
+</body>
+</html>

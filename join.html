@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get RuPeace</title>
+<meta name="description" content="Track your family's money together: what's left this month, bills, loans and savings. Free on Google Play for Android. Your data stays in your own Google Drive.">
+<meta property="og:title" content="RuPeace · family money, made peaceful">
+<meta property="og:description" content="Free on Google Play for Android. Your data stays in your own Google Drive.">
+<meta property="og:image" content="https://arshaavarun.github.io/rupeace-app/icon.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f9488">
+<style>
+:root { --page: #f4f6f7; --ink: #14181b; --muted: #5b6b6f; --card: #fff; --line: #e3e8ea; --accent: #0f9488; }
+@media (prefers-color-scheme: dark) { :root { --page: #0e1012; --ink: #eef2f2; --muted: #9aa6a8; --card: #16191c; --line: #262b30; --accent: #14b8a6; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.hero { background: radial-gradient(120% 90% at 18% 0%, #2dd4bf 0%, #0f9488 46%, #0b5f58 100%); color: #fff; text-align: center; padding: calc(36px + env(safe-area-inset-top)) 20px 44px; }
+.logo { width: 72px; height: 72px; border-radius: 22px; margin: 0 auto 14px; display: grid; place-items: center; background: rgba(255,255,255,.18); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); font: 800 36px/1 system-ui, sans-serif; }
+h1 { font-size: 23px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -.01em; }
+.hero p { margin: 0; opacity: .9; font-size: 15px; }
+main { max-width: 520px; margin: -22px auto 0; padding: 0 14px 40px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 8px 18px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+.step { display: flex; gap: 14px; padding: 16px 0; }
+.step + .step { border-top: 1px solid var(--line); }
+.n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 14px; display: grid; place-items: center; margin-top: 1px; }
+.step b { display: block; font-size: 16.5px; }
+.step small { display: block; color: var(--muted); font-size: 14px; line-height: 1.45; margin-top: 2px; }
+.dl { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; height: 48px; padding: 0 20px; border-radius: 14px; background: var(--accent); color: #fff; font-weight: 700; font-size: 15.5px; text-decoration: none; }
+.dl svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; }
+.foot a { color: var(--accent); }
+.dl.alt { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.tip { display: flex; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-top: 12px; font-size: 14px; color: var(--muted); }
+.tip b { color: var(--ink); }
+.phase { margin-top: 10px !important; font-size: 13px !important; opacity: .85; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="logo">₹</div>
+  <h1 id="h">RuPeace</h1>
+  <p id="hs">Family money, made peaceful</p>
+  <p class="phase">Testing on Google Play · 3 quick steps</p>
+</header>
+<main>
+  <div class="card">
+    <div class="step"><span class="n">1</span><div><b>Join the testers group</b><small>One tap on Join group. If it then says you don’t have permission to see posts, that’s fine: go on.</small><small>More than one Google account on your phone? Switch to your Play Store account first (profile picture, top right), then open this link again.</small>
+      <a class="dl alt" href="https://groups.google.com/g/rupeace-testers" target="_blank" rel="noopener">Join the group</a></div></div>
+    <div class="step"><span class="n">2</span><div><b>Become a tester</b><small>Tap Become a tester on Google’s page.</small>
+      <a class="dl alt" href="https://play.google.com/apps/testing/app.rupeace" target="_blank" rel="noopener">Become a tester</a></div></div>
+    <div class="step"><span class="n">3</span><div><b>Get it on Google Play</b><small id="s3">Install, open it and Continue with Google. Then Start fresh to set up your family. Your data stays in your own Google Drive.</small>
+      <a class="dl" id="play" href="https://play.google.com/store/apps/details?id=app.rupeace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Open Google Play</a></div></div>
+  </div>
+  <div class="tip"><span aria-hidden="true">💡</span><span>Join the group and become a tester with the <b>same Google account as your Play Store</b>, and keep the app for <b>14 days</b>: RuPeace is still being tested before it opens to everyone.</span></div>
+  <p class="foot">Free · No ads · <a href="privacy.html">Privacy</a></p>
+</main>
+<script>
+/* PHASE: 'testing' while RuPeace is in Play's closed test (the three steps above); 'production' once it is open to
+   everyone: the page then goes straight to the Play listing. Share, Copy link, the QR code and invites all come here. */
+var PHASE = 'testing', PLAY = 'https://play.google.com/store/apps/details?id=app.rupeace';
+if (PHASE === 'production') location.replace(PLAY);
+/* join#<family name>: the same page, for someone invited to a family (the name is only in the link's # part, never sent anywhere) */
+(function () {
+  if (!/\/join(\.html)?$/.test(location.pathname)) return;
+  var fam = '';
+  try { fam = decodeURIComponent(location.hash.slice(1)).trim().slice(0, 60); } catch (e) { fam = ''; }
+  document.title = 'Join ' + (fam || 'your family') + ' on RuPeace';
+  document.getElementById('h').textContent = 'You’re invited to ' + (fam || 'a family');
+  document.getElementById('hs').textContent = 'on RuPeace';
+  document.getElementById('s3').textContent = 'Install, open it and Continue with Google with the account the invite was sent to. You’ll be added to the family by yourself.';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RuPeace · Delete your data</title>
+<style>
+:root { --page: #f7fafa; --ink: #12201f; --muted: #5b6e6d; --accent: #0f8f84; --line: #dfe8e7; }
+@media (prefers-color-scheme: dark) { :root { --page: #0e1012; --ink: #eef2f2; --muted: #9aa6a8; --accent: #5eead4; --line: #24282d; } }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 19px; margin: 32px 0 8px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+a { color: var(--accent); }
+li { margin: 6px 0; }
+.box { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Delete your RuPeace data</h1>
+<p class="sub">RuPeace for Android</p>
+
+<div class="box">RuPeace has no server that holds your records and no RuPeace account of its own: you sign in with Google, and your household's records live only in
+the family's Google Drive and on your phone. Deleting them is in your hands, and it is complete: nothing is kept anywhere else.</div>
+
+<h2>In the app</h2>
+<ol>
+<li>Open RuPeace and tap your photo at the top right.</li>
+<li>Scroll down and tap <b>Delete my RuPeace data</b>.</li>
+<li>If you started the family, tick <b>Also delete my backups</b> if you want them gone too. Then type <b>DELETE</b>, and tap Delete.</li>
+</ol>
+<p>If you started the family, its Google Sheet goes to the bin of your Google Drive, so everyone in the family loses it. If you joined a family, you leave it and its records stay with its owner. The hidden copy of the family key and of your own Gold notes in your Google Drive is deleted and the copy on your phone is cleared (with app 2.6.2 and later, also any bank texts and reminders it was keeping). RuPeace is then signed out and its access to your Google account is removed.</p>
+<p><b>If you pay for RuPeace Gold, cancel it in Google Play</b> (your photo → Payments and subscriptions → Subscriptions). Deleting your data or the app does not cancel it.</p>
+<p>If your records were only on your phone (you started on the phone because your Google storage was full), there is nothing in Google Drive: deleting clears the copy on your phone.</p>
+
+<h2>Without the app</h2>
+<ol>
+<li>In <a href="https://drive.google.com">Google Drive</a>, delete the Sheet named <b>RuPeace · <i>your family name</i></b> and the folder <b>RuPeace backups</b>, then empty the bin (or wait: Google deletes things in the bin for good after 30 days).</li>
+<li>In Google Drive, open Settings → <b>Manage apps</b>, find RuPeace and choose <b>Delete hidden app data</b> (the hidden copy of your family's key, app 2.6 and later, and of your Gold notes, app 2.7.2 and later).</li>
+<li>Remove RuPeace's access at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
+<li>Uninstall the app to remove the copy on your phone, including your PIN.</li>
+</ol>
+
+<h2>What is deleted</h2>
+<p>All of it: entries, accounts, categories, loans, savings, recurring items, events, bombs, family members, reminders, backups, Gold notes, the hidden copies in your Google Drive, and on your phone its copy of the records, the PIN, any bank texts it was keeping and your notification choices. Your records were never sent to the developer. A few small things are kept by the developer for a limited time, and none of them holds your records or your name: an invite note (a hash of an invited email address and the family Sheet's id), deleted on its own when the person joins or after 14 days; if your family was given RuPeace Gold, your family code with the gift's end date and message, until it ends, and if you moved a Gold purchase to another family, that family's code with a scrambled purchase number, for about 90 days after it was last asked about; and health reports, if you allowed them (counts and error states only, with a random report id and, if you agreed to it, your family code), deleted after about 30 days (an email about a serious problem stays in the developer's mailbox until the developer deletes it). Stop new ones any time in Account › App log. To have anything that carries your family code deleted sooner, email the code to the address below: copy it from Account › Family before you delete your data. Reports without the code can't be picked out, as nothing in them says whose they are. Emails you sent us are deleted when you ask.</p>
+
+<p>Questions: <a href="mailto:app.rupeace@gmail.com">app.rupeace@gmail.com</a> · <a href="privacy.html">Privacy policy</a></p>
+</main>
+</body>
+</html>
