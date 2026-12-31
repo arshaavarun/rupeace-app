@@ -1,0 +1,32 @@
+{
+  "_about": "The banks whose emails are read: only these exact addresses, and those a person adds under a bank (screen.js). app: the bank's id in core/cardlooks.js. first: Emails starts on for it (its small texts stop in January 2027). known: 'bank' = the bank itself names it, 'seen' = seen in recent real inboxes, 'old' = older evidence, still to be confirmed on a real email. Never add a promotions or statements address.",
+  "version": 2,
+  "banks": [
+    {"id": "hdfc", "name": "HDFC Bank", "app": "hdfc", "first": true, "domains": ["hdfcbank.bank.in", "hdfcbank.net"], "from": [{"a": "alerts@hdfcbank.bank.in", "known": "seen"}, {"a": "alerts@hdfcbank.net", "known": "bank"}]},
+    {"id": "axis", "name": "Axis Bank", "app": "axis", "first": true, "domains": ["axis.bank.in"], "from": [{"a": "alerts@axis.bank.in", "known": "bank"}]},
+    {"id": "icici", "name": "ICICI Bank", "app": "icici", "first": true, "domains": ["icici.bank.in", "icicibank.com"], "from": [{"a": "customernotification@icici.bank.in", "known": "seen"}, {"a": "alert@icici.bank.in", "known": "seen"}, {"a": "info@icici.bank.in", "known": "seen"}, {"a": "credit_cards@icici.bank.in", "known": "seen"}, {"a": "cards@icici.bank.in", "known": "seen"}, {"a": "credit_cards@icicibank.com", "known": "old"}]},
+    {"id": "kotak", "name": "Kotak", "app": "kotak", "first": true, "domains": ["kotak.bank.in", "kotak.com"], "from": [{"a": "bankalerts@kotak.bank.in", "known": "seen"}, {"a": "bankalerts@kotak.com", "known": "seen"}, {"a": "no-reply@kotak.com", "known": "seen"}, {"a": "nach.alerts@kotak.bank.in", "known": "seen"}, {"a": "creditcardalerts@kotak.bank.in", "known": "seen"}]},
+    {"id": "canara", "name": "Canara Bank", "app": "canara", "first": true, "domains": ["canarabank.com"], "from": [{"a": "canarabank@canarabank.com", "known": "seen"}]},
+    {"id": "indusind", "name": "IndusInd Bank", "app": "indusind", "first": true, "domains": ["indusind.com"], "from": [{"a": "indusind_bank@indusind.com", "known": "seen"}, {"a": "transactionalert@indusind.com", "known": "seen"}]},
+    {"id": "slice", "name": "slice", "app": "slice", "first": true, "domains": ["slice.bank.in"], "from": [{"a": "noreply@slice.bank.in", "known": "seen"}, {"a": "no-reply@slice.bank.in", "known": "seen"}]},
+    {"id": "sbi", "name": "SBI", "app": "sbi", "first": false, "domains": ["alerts.sbi.bank.in", "alerts.sbi.co.in", "sbi.co.in"], "from": [{"a": "cbsalerts.sbi@alerts.sbi.bank.in", "known": "seen"}, {"a": "donotreply.sbiatm@alerts.sbi.co.in", "known": "seen"}, {"a": "neftinfo.itps@alerts.sbi.bank.in", "known": "seen"}, {"a": "cbssbi.cas@alerts.sbi.co.in", "known": "bank"}, {"a": "cbssbi.info@alerts.sbi.co.in", "known": "bank"}, {"a": "donotreply.sbiatm@sbi.co.in", "known": "old"}]},
+    {"id": "sbicard", "name": "SBI Card", "app": "sbi", "first": false, "domains": ["sbicard.com"], "from": [{"a": "onlinesbicard@sbicard.com", "known": "seen"}]},
+    {"id": "union", "name": "Union Bank", "app": "union", "first": false, "domains": ["ubi.bank.in", "unionbankofindia.bank.in"], "from": [{"a": "noreplyubi-txn@ubi.bank.in", "known": "seen"}, {"a": "noreplyunionbankofindia@unionbankofindia.bank.in", "known": "seen"}]},
+    {"id": "bom", "name": "Bank of Maharashtra", "app": "bom", "first": false, "domains": ["mahabank.co.in"], "from": [{"a": "mahaalert@mahabank.co.in", "known": "seen"}]},
+    {"id": "bob", "name": "Bank of Baroda", "app": "bob", "first": false, "domains": ["bankofbaroda.bank.in", "bobcard.in"], "from": [{"a": "no-reply@bankofbaroda.bank.in", "known": "seen"}, {"a": "donotreply@bobcard.in", "known": "seen"}]},
+    {"id": "boi", "name": "Bank of India", "app": "boi", "first": false, "domains": ["bankofindia.bank.in"], "from": [{"a": "hoboiomni@bankofindia.bank.in", "known": "seen"}]},
+    {"id": "idfc", "name": "IDFC FIRST", "app": "idfc", "first": false, "domains": ["idfcfirstbank.com"], "from": [{"a": "transaction.alerts@idfcfirstbank.com", "known": "seen"}, {"a": "noreply@idfcfirstbank.com", "known": "seen"}]},
+    {"id": "yes", "name": "Yes Bank", "app": "yes", "first": false, "domains": ["yes.bank.in"], "from": [{"a": "alerts@yes.bank.in", "known": "seen"}]},
+    {"id": "rbl", "name": "RBL Bank", "app": "rbl", "first": false, "domains": ["rbl.bank.in"], "from": [{"a": "rblalerts@rbl.bank.in", "known": "seen"}]},
+    {"id": "sc", "name": "Standard Chartered", "app": "sc", "first": false, "domains": ["sc.com"], "from": [{"a": "alerts.in@sc.com", "known": "seen"}]},
+    {"id": "dbs", "name": "DBS Bank", "app": "dbs", "first": false, "domains": ["dbs.com"], "from": [{"a": "digibankalerts@dbs.com", "known": "seen"}]},
+    {"id": "hsbc", "name": "HSBC", "app": "hsbc", "first": false, "domains": ["hsbc.bank.in"], "from": [{"a": "hsbc@hsbc.bank.in", "known": "seen"}]},
+    {"id": "amex", "name": "American Express", "app": "amex", "first": false, "domains": ["communication.americanexpress.co.in"], "from": [{"a": "donotreply@communication.americanexpress.co.in", "known": "seen"}]},
+    {"id": "jupiter", "name": "Jupiter", "app": "jupiter", "first": false, "domains": ["jupiter.money"], "from": [{"a": "alerts@jupiter.money", "known": "seen"}]},
+    {"id": "saraswat", "name": "Saraswat Bank", "app": "saraswat", "first": false, "domains": ["saraswatbank.co.in"], "from": [{"a": "alert@saraswatbank.co.in", "known": "seen"}]},
+    {"id": "onecard", "name": "OneCard", "app": "onecard", "first": false, "domains": ["getonecard.app"], "from": [{"a": "no-reply@getonecard.app", "known": "seen"}]},
+    {"id": "scapia", "name": "Scapia", "app": "scapia", "first": false, "domains": ["federalbank.co.in"], "from": [{"a": "scapiacards@federalbank.co.in", "known": "seen"}]},
+    {"id": "equitas", "name": "Equitas Bank", "app": "equitas", "first": false, "domains": ["equitas.bank.in"], "from": [{"a": "cc-alerts@equitas.bank.in", "known": "seen"}]},
+    {"id": "amazonpay", "name": "Amazon Pay", "app": "amazonpay", "first": false, "domains": ["amazonpay.in"], "from": [{"a": "no-reply@amazonpay.in", "known": "seen"}]}
+  ]
+}

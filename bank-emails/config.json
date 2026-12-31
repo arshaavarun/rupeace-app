@@ -1,0 +1,6 @@
+{
+  "note": "The client ID of the separate Google project that puts the script in (gmail/README.md). Empty: Bank emails shows nowhere.",
+  "push": {"project": "rupeace-bank-emails", "sender": "1024391520020", "app": "1:1024391520020:android:959317e253059ab466ac01", "key": "AIzaSyDi63OBg6r43uKGxiOcjo7dO7GM6Dya4l4"},
+  "client": "1024391520020-773hsqm0s27t3t41dlkn8rftp9sv9cj6.apps.googleusercontent.com",
+  "page": "https://arshaavarun.github.io/rupeace-app/bank-emails/"
+}

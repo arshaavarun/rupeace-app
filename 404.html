@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0xIm5B5QedS8t4o1JfuGTnHixGEEtstDeMs54fO/uMk=' 'sha256-wWIZkIgijr04BDUINIKVmo0PhW4Kq5xlIdiJzmvqOOU=' 'sha256-cCpC8udmKEbIKOTV3X93E5GtBQx/ZogrZMzoEW5r7PE=' 'sha256-uqMXJWJ+hvr6EJP+tBk7gP9dZhr+BS/ZcEPVc4gSKpw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://script.google.com https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; worker-src 'self'; frame-src 'none'; child-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>RuPeace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="script" href="demo-seal.js?v=49c7757ced">
+<link rel="preload" as="script" href="core.js?v=56e2017203">
+<link rel="preload" as="script" href="core-icons.js?v=50c0b0937a">
+<link rel="preload" as="script" href="cat-pics.js?v=6d6971c703">
+<link rel="preload" as="script" href="core-places.js?v=924a337567">
+<link rel="preload" as="script" href="core-motion.js?v=9923e0101f">
+<link rel="preload" as="script" href="month-swap.js?v=21e32c33e0">
+<link rel="preload" as="script" href="core-keypad.js?v=62dbf39e5c">
+<link rel="preload" as="script" href="core-away.js?v=83967f9184">
+<link rel="preload" as="script" href="boat.js?v=ed6b67bcb5">
+<link rel="preload" as="script" href="top-sea.js?v=c63e033d1c">
+<link rel="preload" as="script" href="features.js?v=d5d494727c">
+<link rel="preload" as="script" href="gold.js?v=ed0df53b68">
+<link rel="preload" as="script" href="gold-look.js?v=cfc20a58b0">
+<link rel="preload" as="script" href="gold-locks.js?v=429e4268d3">
+<link rel="preload" as="script" href="applog.js?v=44e8c51da8">
+<link rel="preload" as="script" href="ptr.js?v=65afc0d16c">
+<link rel="preload" as="script" href="qr.js?v=340b1acc88">
+<link rel="preload" as="script" href="share.js?v=11aa0dbd4b">
+<link rel="preload" as="script" href="family-code.js?v=05664586c8">
+<link rel="preload" as="script" href="cardlooks.js?v=45d933c360">
+<link rel="preload" as="script" href="charts.js?v=955c9a18b0">
+<link rel="preload" as="script" href="loan-chart.js?v=0e8d268770">
+<link rel="preload" as="script" href="datepicker.js?v=18e66eb7f3">
+<link rel="preload" as="script" href="phone-have.js?v=bc480811e6">
+<link rel="preload" as="script" href="phone-source.js?v=0a9ab1db1b">
+<link rel="preload" as="script" href="phone-row.js?v=79ff89cba0">
+<link rel="preload" as="script" href="logo-fill.js?v=ae8315c152">
+<link rel="preload" as="script" href="phone.js?v=970b3df84e">
+<link rel="preload" as="script" href="phone-cattop.js?v=dde028283c">
+<link rel="preload" as="script" href="phone-tags.js?v=53cf07dc76">
+<link rel="preload" as="script" href="phone-top.js?v=dcd69d6f49">
+<link rel="preload" as="script" href="phone-scene.js?v=1c95e61016">
+<link rel="preload" as="script" href="phone-scales.js?v=2574d70f31">
+<link rel="preload" as="script" href="phone-lighthouse.js?v=1aca9a35bf">
+<link rel="preload" as="script" href="phone-piggy.js?v=3c98be4d41">
+<link rel="preload" as="script" href="phone-coaster.js?v=21a28d3f66">
+<link rel="preload" as="script" href="phone-run-art.js?v=5385273e76">
+<link rel="preload" as="script" href="phone-run.js?v=89f733a587">
+<link rel="preload" as="script" href="phone-empty.js?v=bfc1ddc494">
+<link rel="preload" as="script" href="phone-event-art.js?v=b1b1fa362c">
+<link rel="preload" as="script" href="phone-event-end.js?v=ad49993f8f">
+<link rel="preload" as="script" href="phone-event-card.js?v=6c2df839f9">
+<link rel="preload" as="script" href="phone-train.js?v=6e782472ea">
+<link rel="preload" as="script" href="phone-rec-form.js?v=d92554ae62">
+<link rel="preload" as="script" href="phone-rounds.js?v=47e5f8b010">
+<link rel="preload" as="script" href="phone-loan-form.js?v=c94e2f3b29">
+<link rel="preload" as="script" href="phone-ring-forms.js?v=8960ce847e">
+<link rel="preload" as="script" href="phone-rec-line.js?v=84639751da">
+<link rel="preload" as="script" href="phone-ahead.js?v=78db82b47a">
+<link rel="preload" as="script" href="phone-spray.js?v=c08eac8ceb">
+<link rel="preload" as="script" href="phone-storm.js?v=26faaa73f2">
+<link rel="preload" as="script" href="phone-usual.js?v=6e754c89f5">
+<link rel="preload" as="script" href="phone-month.js?v=2b7dc34cd8">
+<link rel="preload" as="script" href="phone-home.js?v=5c00f3f474">
+<link rel="preload" as="script" href="phone-activity.js?v=441197ea71">
+<link rel="preload" as="script" href="phone-trips.js?v=e576c000f5">
+<link rel="preload" as="script" href="phone-add.js?v=923acf905b">
+<link rel="preload" as="script" href="event-back.js?v=eabc538354">
+<link rel="preload" as="script" href="phone-settings.js?v=26033deb24">
+<link rel="preload" as="script" href="phone-acct-close.js?v=f73862ce91">
+<link rel="preload" as="script" href="phone-budgets.js?v=0d350f20e0">
+<link rel="preload" as="script" href="phone-split.js?v=866700d70a">
+<link rel="preload" as="script" href="phone-support.js?v=c37f8b4ad4">
+<link rel="preload" as="script" href="gold-plan.js?v=0be9d5d202">
+<link rel="preload" as="script" href="gold-give.js?v=bfef46db17">
+<link rel="preload" as="script" href="phone-family.js?v=6959ca79a9">
+<link rel="preload" as="script" href="phone-ahead-setup.js?v=5ddf26d4dc">
+<link rel="preload" as="script" href="phone-place.js?v=43171790bb">
+<link rel="preload" as="script" href="phone-savings-out.js?v=46f94b0486">
+<link rel="preload" as="script" href="loan-pay.js?v=ee0a7f1a30">
+<link rel="preload" as="script" href="loan-lock.js?v=910e7ff6e9">
+<link rel="preload" as="script" href="loan-bomb.js?v=22751555ca">
+<link rel="preload" as="script" href="bomb-event.js?v=2cc60fbb9a">
+<link rel="preload" as="script" href="phone-loan-close.js?v=e7e12c324c">
+<link rel="preload" as="script" href="phone-backup.js?v=cdbc31b32b">
+<link rel="preload" as="script" href="phone-setup.js?v=a9545a7af8">
+<link rel="preload" as="script" href="phone-invite-step.js?v=c8a59bf063">
+<link rel="preload" as="script" href="phone-worth.js?v=a92ecfcf60">
+<link rel="preload" as="script" href="card-stmt.js?v=ae5a2865c9">
+<link rel="preload" as="script" href="phone-weigh.js?v=1e5c4baeb0">
+<link rel="preload" as="script" href="close-undo.js?v=f04cad9269">
+<link rel="preload" as="script" href="phone-close.js?v=cc3ba316d7">
+<link rel="preload" as="script" href="phone-notify.js?v=dba59a4f4d">
+<link rel="preload" as="script" href="phone-events.js?v=49cdffc643">
+<link rel="preload" as="script" href="sms-event.js?v=7e54a5819f">
+<link rel="preload" as="script" href="phone-sms.js?v=e14183aa00">
+<link rel="preload" as="script" href="phone-sms-open.js?v=5a81565ca1">
+<link rel="preload" as="script" href="phone-sms-wallets.js?v=08b940b1e9">
+<link rel="preload" as="script" href="phone-sms-queue.js?v=6f4bc156c5">
+<link rel="preload" as="script" href="phone-sms-row.js?v=1a96f2e3d2">
+<link rel="preload" as="script" href="phone-sms-tabs.js?v=5c7e56434a">
+<link rel="preload" as="script" href="sms-mask.js?v=9e889bacc2">
+<link rel="preload" as="script" href="phone-sms-review.js?v=9a8c099875">
+<link rel="preload" as="script" href="phone-sms-home.js?v=fb1291092c">
+<link rel="preload" as="script" href="phone-alerts.js?v=bb90ba4dfa">
+<link rel="preload" as="script" href="water-tank.js?v=43e43b2428">
+<link rel="preload" as="script" href="phone-bubble.js?v=da826e49c1">
+<link rel="preload" as="script" href="phone-helper.js?v=9b2330580b">
+<link rel="preload" as="script" href="phone-guide.js?v=3c9ace44df">
+<link rel="preload" as="script" href="phone-news.js?v=34033ed48e">
+<link rel="preload" as="script" href="phone-update.js?v=94c87e77f7">
+<link rel="preload" as="script" href="engine.js?v=79727a9339">
+<link rel="preload" as="script" href="drive-lock.js?v=d0675f9d54">
+<link rel="preload" as="script" href="drive.js?v=ebcbe763ca">
+<link rel="preload" as="script" href="demo-data.js?v=7ec41baf35">
+<link rel="preload" as="script" href="demo.js?v=571f05dd3b">
+<link rel="preload" as="script" href="bridge.js?v=7e6d04ad22">
+<link rel="preload" as="script" href="bridge-copy.js?v=c7ce4a431e">
+<link rel="preload" as="script" href="bridge-pin.js?v=b566ff5223">
+<link rel="preload" as="script" href="bridge-hero.js?v=a1b3af9e68">
+<link rel="preload" as="script" href="bridge-open.js?v=8e6f6a8ebc">
+<link rel="preload" as="script" href="bridge-lock.js?v=2269b126f0">
+<link rel="preload" as="script" href="bridge-family.js?v=5841971465">
+<link rel="preload" as="script" href="bridge-datalock.js?v=34bd16d216">
+<link rel="preload" as="script" href="bridge-clip.js?v=9e5afd84c8">
+<link rel="preload" as="script" href="bridge-signin.js?v=d043e564da">
+<link rel="preload" as="script" href="bridge-store.js?v=b503c83c63">
+<link rel="preload" as="script" href="bridge-demo.js?v=c5906759aa">
+<link rel="preload" as="script" href="sync-ui.js?v=e9a45dc8f3">
+<link rel="preload" as="script" href="gmail.js?v=293d2b06f8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="app.css?v=30405b2b4d">
+<meta name="theme-color" content="#0e1012">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<!-- RuPeace's opening (owner, 30 Dec 2026): one logo, from the tap on the app's icon to Home. It arrives as empty glass, waits a moment,
+     then water rises in it; unlocking pours it full, and full it opens into Home's first card. The water never empties.
+     google/web_build.py puts this right after <body>, so it shows the moment the page starts; google/client/bridge-open.js takes it
+     on from there: the unlock screen borrows this very element (never a copy, so nothing starts again), then it lands on Home.
+     Always dark, light mode too: fixed colours, not the theme's, so nothing flashes before the app's styles decide.
+     The first moment belongs to Android (app 2.7.7): its own start shows the same glass logo in the same place, opening('start') says where
+     the middle of the window is, and it is taken away once this one is drawn (opening('drawn')). On an older app the logo fades in. -->
+<style>
+.rpsp{position:fixed;inset:0;z-index:10000;overflow:hidden;color:#eef2f2;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:opacity .32s ease,visibility .32s;--lit:#a8fff2;--glow:20,184,166}
+.rpsp.out{opacity:0;visibility:hidden} .rpsp.cut,.rpsp.cut *{transition:none!important}
+.ro-bg{position:absolute;inset:0;background:#0e1012} .gold>.ro-bg{background:#0b0b0a}
+.rpsp.gold{--lit:#ffe9a8;--glow:232,186,72}
+/* plain dark until the script at the end has said teal or gold: neither flashes before the other */
+.ro-all{position:absolute;left:50%;top:calc(50% + var(--dy,0px));width:0;height:0;visibility:hidden;transition:transform .62s cubic-bezier(.45,0,.15,1)}
+.teal>.ro-all,.gold>.ro-all{visibility:inherit}
+.rpsp[data-at="up"]>.ro-all{transform:translateY(calc(-18.5vh - var(--dy,0px)))}
+.rpsp[data-at="pin"]>.ro-all{transform:translateY(calc(-31vh - var(--dy,0px))) scale(.62)}
+.ro-glow{position:absolute;width:640px;height:640px;margin:-320px;border-radius:50%;background:radial-gradient(circle,rgba(var(--glow),.40) 0%,rgba(var(--glow),.19) 26%,rgba(var(--glow),.06) 48%,transparent 68%)}
+.ro-logo{position:absolute;left:-56px;top:-56px;width:112px;height:112px;border-radius:33.6px}
+.ro-tile{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:linear-gradient(135deg,#14b8a6,#0b6d7a)}
+.ro-fill,.ro-card{position:absolute;inset:0;background:#0a2f33} .ro-card{opacity:0}
+.ro-lv{position:absolute;left:0;top:0;transform:translateY(56.4px)}
+.ro-lv svg{position:absolute;left:0;top:-10px;display:block}
+.ro-edge{position:absolute;inset:0;border-radius:inherit;border:1.6px solid rgba(79,209,197,.3)} .gold .ro-edge{display:none}
+.ro-rim{display:none;position:absolute;inset:0;border-radius:inherit;padding:3.6px;background:linear-gradient(135deg,#fff3c4,#d9a93f 45%,#8a6215);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)} .gold .ro-rim{display:block}
+.ro-lit{position:absolute;inset:0;border-radius:inherit;opacity:0;box-shadow:inset 0 0 0 2.4px var(--lit),0 0 9px var(--lit),inset 0 0 7px var(--lit)}
+.ro-r{position:absolute;left:50%;top:50%;width:37.8px;height:56px;margin:-28px -18.9px;background:#fff;-webkit-mask:var(--r) center/100% 100% no-repeat;mask:var(--r) center/100% 100% no-repeat;--r:url(data:image/webp;base64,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)}
+.gold .ro-r{width:44px;height:65.3px;margin:-32.65px -22px;background:linear-gradient(#f8dd8c,#eac160)}
+.ro-name{position:absolute;left:-160px;width:320px;top:80px;text-align:center;font-size:27px;line-height:1.2;font-weight:800;letter-spacing:-.4px;transition:opacity .25s} .gold .ro-name{color:#f3ecd8}
+.wait .ro-lv{transform:translateY(118px)} .wait .ro-glow,.wait .ro-name{opacity:0}
+.ro-g{display:none;font:900 12.5px/1 system-ui;letter-spacing:.42em;padding-left:.42em;margin-top:7px;background:linear-gradient(100deg,#f7e3a0,#fff8dc 30%,#e8bd52 55%,#fbe7a6 80%,#d6a640);-webkit-background-clip:text;background-clip:text;color:transparent} .gold .ro-g{display:block}
+@media(max-height:700px){.rpsp[data-at="pin"] .ro-name{opacity:0}}   /* over the PIN keys of a short phone only the logo stays: its name would run into the title */
+.ro-tag{position:absolute;left:-150px;width:300px;top:128px;text-align:center;font-size:14px;line-height:1.5;color:#a9b4b6} .gold .ro-tag{top:146px;color:#b9ae8f}
+@media (prefers-reduced-motion:reduce){.rpsp *{transition:none!important}}
+</style>
+<div id="rpSplash" class="rpsp" role="status" aria-live="polite" aria-label="Opening RuPeace">
+<div class="ro-bg"></div>
+<div class="ro-all"><i class="ro-glow"></i>
+<div class="ro-logo"><div class="ro-tile"><div class="ro-fill"><div class="ro-lv"><svg width="220" height="200" aria-hidden="true"><path d="M0 200L0 12.6L4 12.1L8 11.4L12 10.7L16 9.9L20 9.2L24 8.4L28 7.8L32 7.3L36 7.0L40 6.8L44 6.8L48 7.0L52 7.4L56 7.9L60 8.6L64 9.3L68 10.1L72 10.8L76 11.6L80 12.2L84 12.7L88 13.0L92 13.2L96 13.2L100 13.0L104 12.6L108 12.1L112 11.4L116 10.7L120 9.9L124 9.2L128 8.4L132 7.8L136 7.3L140 7.0L144 6.8L148 6.8L152 7.0L156 7.4L160 7.9L164 8.6L168 9.3L172 10.1L176 10.8L180 11.6L184 12.2L188 12.7L192 13.0L196 13.2L200 13.2L204 13.0L208 12.6L212 12.1L216 11.4L220 10.7L220 200Z" fill="#0f7f7c" opacity=".75"/></svg><svg width="220" height="200" aria-hidden="true"><defs><linearGradient id="roW" x1="0" y1="0" x2="0" y2="112" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#12a99b"/><stop offset="1" stop-color="#0c7681"/></linearGradient></defs><path d="M0 200L0 10.0L4 10.8L8 11.5L12 12.1L16 12.6L20 13.0L24 13.2L28 13.2L32 13.0L36 12.6L40 12.1L44 11.5L48 10.8L52 10.0L56 9.2L60 8.5L64 7.9L68 7.4L72 7.0L76 6.8L80 6.8L84 7.0L88 7.4L92 7.9L96 8.5L100 9.2L104 10.0L108 10.8L112 11.5L116 12.1L120 12.6L124 13.0L128 13.2L132 13.2L136 13.0L140 12.6L144 12.1L148 11.5L152 10.8L156 10.0L160 9.2L164 8.5L168 7.9L172 7.4L176 7.0L180 6.8L184 6.8L188 7.0L192 7.4L196 7.9L200 8.5L204 9.2L208 10.0L212 10.8L216 11.5L220 12.1L220 200Z" fill="url(#roW)"/></svg></div></div><div class="ro-card"></div></div><i class="ro-edge"></i><i class="ro-rim"></i><i class="ro-lit"></i><i class="ro-r"></i></div>
+<div class="ro-name">RuPeace<span class="ro-g">GOLD</span></div>
+<div class="ro-tag" data-tag></div></div>
+<script>(function(){var e=document.getElementById('rpSplash'),A=window.RuPeaceAndroid,g=false,o=null,calm=false;
+try{g=localStorage.getItem('rp.goldlook')==='1'}catch(x){}
+try{o=A&&A.opening?JSON.parse(A.opening('start')):null}catch(x){}
+try{calm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(x){}
+if(o&&o.open)e.dataset.go='1';if(o&&o.dy===undefined)o=null;   // no logo of Android's to go on from
+if(o)e.style.setProperty('--dy',(Number(o.dy)||0)+'px');
+e.classList.add(g?'gold':'teal');
+var l=e.querySelector('.ro-lv');calm=calm||!l||!l.animate;
+/* all of it begins with the first picture the phone draws, however long the page took; begun here, not by the styles: these go on
+   when the unlock screen takes the opening in, a style's own would start again */
+function I(n,f,ms,d){e.querySelector(n).animate([f,{}],{duration:ms,delay:d,easing:'cubic-bezier(.2,0,0,1)',fill:'backwards'})}
+function X(n){return{transform:'translateX('+n+'px)'}}
+if(!calm)e.classList.add('wait');
+requestAnimationFrame(function(){e.classList.remove('wait');
+if(o)setTimeout(function(){try{A.opening('drawn')}catch(x){}},0);
+if(calm)return;
+if(!o)I('.ro-logo',{opacity:0},350,0);I('.ro-glow',{opacity:0},700,150);I('.ro-name',{opacity:0,transform:'translateY(8px)'},600,300);
+var s=l.querySelectorAll('svg');s[0].animate([X(0),X(-104)],{duration:1900,iterations:Infinity});s[1].animate([X(-104),X(0)],{duration:1400,iterations:Infinity});
+if(!e.dataset.full)l.animate([118.0, 116.8, 111.4, 97.6, 82.8, 74.4, 69.4, 66.0, 63.9, 62.6, 61.9, 61.3, 60.8, 60.2, 59.7, 59.1, 58.6, 58.0, 57.5, 56.9, 56.4].map(function(y){return{transform:'translateY('+y+'px)'}}),{duration:3100,delay:o?350:650,fill:'backwards'})})})()</script>
+</div>
+
+<div class="shell phone-shell" id="shell">
+  <main id="main" aria-live="polite"><div class="empty">Loading…</div></main>
+  <nav class="bnav" aria-label="Sections">
+    <a href="#/home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>Home</span></a>
+    <a href="#/ledger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Activity</span></a>
+    <button type="button" class="bnav-add" data-bnav-add aria-label="Add" title="Add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <a href="#/worth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v17M7 21h10M4 8h16M7 8l-3 7a3 3 0 0 0 6 0zM17 8l-3 7a3 3 0 0 0 6 0z"/></svg><span>Worth</span></a>
+    <a role="button" tabindex="0" data-ahead data-tab="ahead" aria-label="Ahead: loans, savings and planned expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7"/><path d="M14 8h6v6"/></svg><span>Ahead</span></a>
+  </nav>
+</div>
+<script src="demo-seal.js?v=49c7757ced"></script>
+<script src="core.js?v=56e2017203"></script>
+<script src="core-icons.js?v=50c0b0937a"></script>
+<script src="cat-pics.js?v=6d6971c703"></script>
+<script src="core-places.js?v=924a337567"></script>
+<script src="core-motion.js?v=9923e0101f"></script>
+<script src="month-swap.js?v=21e32c33e0"></script>
+<script src="core-keypad.js?v=62dbf39e5c"></script>
+<script src="core-away.js?v=83967f9184"></script>
+<script src="boat.js?v=ed6b67bcb5"></script>
+<script src="top-sea.js?v=c63e033d1c"></script>
+<script src="features.js?v=d5d494727c"></script>
+<script src="gold.js?v=ed0df53b68"></script>
+<script src="gold-look.js?v=cfc20a58b0"></script>
+<script src="gold-locks.js?v=429e4268d3"></script>
+<script src="applog.js?v=44e8c51da8"></script>
+<script src="ptr.js?v=65afc0d16c"></script>
+<script src="qr.js?v=340b1acc88"></script>
+<script src="share.js?v=11aa0dbd4b"></script>
+<script src="family-code.js?v=05664586c8"></script>
+<script src="cardlooks.js?v=45d933c360"></script>
+<script src="charts.js?v=955c9a18b0"></script>
+<script src="loan-chart.js?v=0e8d268770"></script>
+<script src="datepicker.js?v=18e66eb7f3"></script>
+<script src="phone-have.js?v=bc480811e6"></script>
+<script src="phone-source.js?v=0a9ab1db1b"></script>
+<script src="phone-row.js?v=79ff89cba0"></script>
+<script src="logo-fill.js?v=ae8315c152"></script>
+<script src="phone.js?v=970b3df84e"></script>
+<script src="phone-cattop.js?v=dde028283c"></script>
+<script src="phone-tags.js?v=53cf07dc76"></script>
+<script src="phone-top.js?v=dcd69d6f49"></script>
+<script src="phone-scene.js?v=1c95e61016"></script>
+<script src="phone-scales.js?v=2574d70f31"></script>
+<script src="phone-lighthouse.js?v=1aca9a35bf"></script>
+<script src="phone-piggy.js?v=3c98be4d41"></script>
+<script src="phone-coaster.js?v=21a28d3f66"></script>
+<script src="phone-run-art.js?v=5385273e76"></script>
+<script src="phone-run.js?v=89f733a587"></script>
+<script src="phone-empty.js?v=bfc1ddc494"></script>
+<script src="phone-event-art.js?v=b1b1fa362c"></script>
+<script src="phone-event-end.js?v=ad49993f8f"></script>
+<script src="phone-event-card.js?v=6c2df839f9"></script>
+<script src="phone-train.js?v=6e782472ea"></script>
+<script src="phone-rec-form.js?v=d92554ae62"></script>
+<script src="phone-rounds.js?v=47e5f8b010"></script>
+<script src="phone-loan-form.js?v=c94e2f3b29"></script>
+<script src="phone-ring-forms.js?v=8960ce847e"></script>
+<script src="phone-rec-line.js?v=84639751da"></script>
+<script src="phone-ahead.js?v=78db82b47a"></script>
+<script src="phone-spray.js?v=c08eac8ceb"></script>
+<script src="phone-storm.js?v=26faaa73f2"></script>
+<script src="phone-usual.js?v=6e754c89f5"></script>
+<script src="phone-month.js?v=2b7dc34cd8"></script>
+<script src="phone-home.js?v=5c00f3f474"></script>
+<script src="phone-activity.js?v=441197ea71"></script>
+<script src="phone-trips.js?v=e576c000f5"></script>
+<script src="phone-add.js?v=923acf905b"></script>
+<script src="event-back.js?v=eabc538354"></script>
+<script src="phone-settings.js?v=26033deb24"></script>
+<script src="phone-acct-close.js?v=f73862ce91"></script>
+<script src="phone-budgets.js?v=0d350f20e0"></script>
+<script src="phone-split.js?v=866700d70a"></script>
+<script src="phone-support.js?v=c37f8b4ad4"></script>
+<script src="gold-plan.js?v=0be9d5d202"></script>
+<script src="gold-give.js?v=bfef46db17"></script>
+<script src="phone-family.js?v=6959ca79a9"></script>
+<script src="phone-ahead-setup.js?v=5ddf26d4dc"></script>
+<script src="phone-place.js?v=43171790bb"></script>
+<script src="phone-savings-out.js?v=46f94b0486"></script>
+<script src="loan-pay.js?v=ee0a7f1a30"></script>
+<script src="loan-lock.js?v=910e7ff6e9"></script>
+<script src="loan-bomb.js?v=22751555ca"></script>
+<script src="bomb-event.js?v=2cc60fbb9a"></script>
+<script src="phone-loan-close.js?v=e7e12c324c"></script>
+<script src="phone-backup.js?v=cdbc31b32b"></script>
+<script src="phone-setup.js?v=a9545a7af8"></script>
+<script src="phone-invite-step.js?v=c8a59bf063"></script>
+<script src="phone-worth.js?v=a92ecfcf60"></script>
+<script src="card-stmt.js?v=ae5a2865c9"></script>
+<script src="phone-weigh.js?v=1e5c4baeb0"></script>
+<script src="close-undo.js?v=f04cad9269"></script>
+<script src="phone-close.js?v=cc3ba316d7"></script>
+<script src="phone-notify.js?v=dba59a4f4d"></script>
+<script src="phone-events.js?v=49cdffc643"></script>
+<script src="sms-event.js?v=7e54a5819f"></script>
+<script src="phone-sms.js?v=e14183aa00"></script>
+<script src="phone-sms-open.js?v=5a81565ca1"></script>
+<script src="phone-sms-wallets.js?v=08b940b1e9"></script>
+<script src="phone-sms-queue.js?v=6f4bc156c5"></script>
+<script src="phone-sms-row.js?v=1a96f2e3d2"></script>
+<script src="phone-sms-tabs.js?v=5c7e56434a"></script>
+<script src="sms-mask.js?v=9e889bacc2"></script>
+<script src="phone-sms-review.js?v=9a8c099875"></script>
+<script src="phone-sms-home.js?v=fb1291092c"></script>
+<script src="phone-alerts.js?v=bb90ba4dfa"></script>
+<script src="water-tank.js?v=43e43b2428"></script>
+<script src="phone-bubble.js?v=da826e49c1"></script>
+<script src="phone-helper.js?v=9b2330580b"></script>
+<script src="phone-guide.js?v=3c9ace44df"></script>
+<script src="phone-news.js?v=34033ed48e"></script>
+<script src="phone-update.js?v=94c87e77f7"></script>
+<script>window.RUPEACE_API = "https://script.google.com/macros/s/AKfycbx9nt2C6yl8dXMZWplE3fHRix6V0ZKTkyilfGMfOVnIwa1T1hQShxX-mYQrnzDkFnJLbw/exec";</script>
+<script src="engine.js?v=79727a9339"></script>
+<script src="drive-lock.js?v=d0675f9d54"></script>
+<script src="drive.js?v=ebcbe763ca"></script>
+<script src="demo-data.js?v=7ec41baf35"></script>
+<script src="demo.js?v=571f05dd3b"></script>
+<script src="bridge.js?v=7e6d04ad22"></script>
+<script src="bridge-copy.js?v=c7ce4a431e"></script>
+<script src="bridge-pin.js?v=b566ff5223"></script>
+<script src="bridge-hero.js?v=a1b3af9e68"></script>
+<script src="bridge-open.js?v=8e6f6a8ebc"></script>
+<script src="bridge-lock.js?v=2269b126f0"></script>
+<script src="bridge-family.js?v=5841971465"></script>
+<script src="bridge-datalock.js?v=34bd16d216"></script>
+<script src="bridge-clip.js?v=9e5afd84c8"></script>
+<script src="bridge-signin.js?v=d043e564da"></script>
+<script src="bridge-store.js?v=b503c83c63"></script>
+<script src="bridge-demo.js?v=c5906759aa"></script>
+<script src="sync-ui.js?v=e9a45dc8f3"></script>
+<script src="gmail.js?v=293d2b06f8"></script>
+<script>App.boot();</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://script.googleapis.com https://oauth2.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>RuPeace bank emails</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* RuPeace's own look: the same numbers and colours as core/app.css (google/test/gmail_setup.js compares them) */
+:root { color-scheme: light dark; --font: "Inter", "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif; --page: #f5f8f8; --card: #ffffff; --line: #dce7e6; --ink: #112a2b; --ink-2: #3a5456; --muted: #5f7a7c; --border: #e3eceb; --btn-grad: #0f8f84; --good: #0f9d63; --step: #0f8f84; }
+@media (prefers-color-scheme: dark) { :root { --page: #0e1012; --card: #1a1d20; --line: transparent; --ink: #eef2f2; --ink-2: #c6cfd1; --muted: #8c959c; --border: rgba(255, 255, 255, .07); --btn-grad: #0f9488; --good: #5ee0a8; --step: #2dd4bf; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 14px/1.45 var(--font); }
+main { display: flex; flex-direction: column; gap: 10px; max-width: 480px; margin: 0 auto; padding: env(safe-area-inset-top) 16px 24px; }
+h1 { display: flex; align-items: center; height: 60px; margin: 0; font-size: 22px; font-weight: 750; letter-spacing: -.02em; }
+ol { list-style: none; margin: 0; padding: 0 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); border-radius: 18px; }
+li { display: flex; align-items: center; gap: 12px; padding: 12px 0; font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+li + li { border-top: 1px solid var(--border); }
+li i { flex: none; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font: 700 15px/1 var(--font); color: var(--muted); background: color-mix(in srgb, var(--muted) 14%, transparent); }
+li[data-s="now"] i { color: var(--step); background: color-mix(in srgb, var(--step) 18%, transparent); }
+li[data-s="ok"] i { color: var(--good); background: color-mix(in srgb, var(--good) 16%, transparent); }
+li[data-s="no"] { color: var(--muted); }
+section { display: flex; flex-direction: column; gap: 10px; }
+section p { margin: 0 2px; color: var(--ink-2); }
+.btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 50px; padding: 0 18px; border: 0; border-radius: 16px; background: var(--btn-grad); color: #fff; font: 650 15px/1 var(--font); text-decoration: none; cursor: pointer; }
+.two { display: flex; gap: 10px; } .two .btn { flex: 1; } .two .plain { flex: none; width: auto; background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--border); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bank emails</h1>
+  <ol><li id="s1"><i>1</i>Allow RuPeace</li><li id="s2"><i>2</i>Google’s switch</li><li id="s3"><i>3</i>Connect Gmail</li></ol>
+  <section id="say" role="status"></section>
+</main>
+<script src="place.js"></script>
+<script src="clip.js"></script>
+<script src="setup.js"></script>
+</body>
+</html>
